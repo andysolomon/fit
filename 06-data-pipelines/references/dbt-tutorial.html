@@ -1,0 +1,1017 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.8.25">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="Joseph Machado">
+<meta name="dcterms.date" content="2024-05-29">
+<meta name="keywords" content="dbt, beginner, tutorial">
+<meta name="description" content="DBT (data build tool) tutorial. Build a project simulating a real life ELT project using the data build tool.">
+
+<title>dbt(Data Build Tool) Tutorial – Start Data Engineering</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js" defer></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js" defer></script>
+<script src="../../site_libs/clipboard/clipboard.min.js" defer></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js" defer></script>
+<script src="../../site_libs/quarto-search/fuse.min.js" defer></script>
+<script src="../../site_libs/quarto-search/quarto-search.js" defer></script>
+<meta name="quarto:offset" content="../../">
+<link href="../../favicon.ico" rel="icon">
+<script src="../../site_libs/quarto-html/quarto.js" defer type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" defer type="module"></script>
+<script src="../../site_libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="../../site_libs/quarto-html/popper.min.js" defer></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js" defer></script>
+<script src="../../site_libs/quarto-html/anchor.min.js" defer></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-7b89279ff1a6dce999919e0e67d4d9ec.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js" defer></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-9345c867c7f9a64933290e93ab4e0c64.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+<!-- Privacy-friendly analytics by Plausible --><script async="" src="https://plausible.io/js/pa-pwZFv-s84LzEov-Pm0mCt.js"></script><script>window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};plausible.init()</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "Start Data Engineering",
+  "url": "https://startdataengineering.com"
+}
+</script>
+
+
+<link rel="stylesheet" href="../custom.css">
+<meta property="og:title" content="dbt(Data Build Tool) Tutorial – Start Data Engineering">
+<meta property="og:description" content="DBT (data build tool) tutorial. Build a project simulating a real life ELT project using the data build tool.">
+<meta property="og:image" content="https://startdataengineering.com/post/dbt-data-build-tool-tutorial/dbt_tut_tn.png">
+<meta property="og:site_name" content="Start Data Engineering">
+<meta property="og:locale" content="en_US">
+<meta property="og:image:height" content="1284">
+<meta property="og:image:width" content="2284">
+<meta name="twitter:title" content="dbt(Data Build Tool) Tutorial – Start Data Engineering">
+<meta name="twitter:description" content="DBT (data build tool) tutorial. Build a project simulating a real life ELT project using the data build tool.">
+<meta name="twitter:image" content="https://startdataengineering.com/post/dbt-data-build-tool-tutorial/dbt_tut_tn.png">
+<meta name="twitter:creator" content="@startdataeng">
+<meta name="twitter:site" content="@startdataeng">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image-height" content="1284">
+<meta name="twitter:image-width" content="2284">
+</head>
+
+<body class="nav-fixed quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top quarto-banner">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class='navbar-brand navbar-brand-logo' href='/'>
+    </a>
+    <a class='navbar-brand' href='/'>
+    <span class="navbar-title">Start Data Engineering</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item">
+    <a class='nav-link' href='/'> 
+<span class="menu-text">Home</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class='nav-link' href='/newsletter'> 
+<span class="menu-text">Newsletter</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class='nav-link' href='/courses'> 
+<span class="menu-text">Courses</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class='nav-link' href='/about'> 
+<span class="menu-text">About</span></a>
+  </li>  
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://github.com/josephmachado"> <i class="bi bi-github" role="img" aria-label="GitHub">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://www.youtube.com/@startdataengineering/streams"> <i class="bi bi-youtube" role="img" aria-label="YouTube">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://x.com/startdataeng"> <i class="bi bi-twitter" role="img" aria-label="Twitter">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<header id="title-block-header" class="quarto-title-block default page-columns page-full">
+  <div class="quarto-title-banner page-columns page-full">
+    <div class="quarto-title column-body">
+      <h1 class="title">dbt(Data Build Tool) Tutorial</h1>
+                  <div>
+        <div class="description">
+          DBT (data build tool) tutorial. Build a project simulating a real life ELT project using the data build tool.
+        </div>
+      </div>
+                          <div class="quarto-categories">
+                <div class="quarto-category">dbt</div>
+                <div class="quarto-category">beginner</div>
+                <div class="quarto-category">tutorial</div>
+              </div>
+                  </div>
+  </div>
+    
+  
+  <div class="quarto-title-meta">
+
+      <div>
+      <div class="quarto-title-meta-heading">Author</div>
+      <div class="quarto-title-meta-contents">
+               <p>Joseph Machado </p>
+            </div>
+    </div>
+      
+      <div>
+      <div class="quarto-title-meta-heading">Published</div>
+      <div class="quarto-title-meta-contents">
+        <p class="date">May 29, 2024</p>
+      </div>
+    </div>
+    
+      
+    </div>
+    
+
+  <div>
+    <div class="keywords">
+      <div class="block-title">Keywords</div>
+      <p>dbt, beginner, tutorial</p>
+    </div>
+  </div>
+  
+  </header><div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#introduction" id="toc-introduction" class="nav-link active" data-scroll-target="#introduction">1. Introduction</a></li>
+  <li><a href="#dbt-the-t-in-elt" id="toc-dbt-the-t-in-elt" class="nav-link" data-scroll-target="#dbt-the-t-in-elt">2. Dbt, the T in ELT</a></li>
+  <li><a href="#project" id="toc-project" class="nav-link" data-scroll-target="#project">3. Project</a>
+  <ul>
+  <li><a href="#project-demo" id="toc-project-demo" class="nav-link" data-scroll-target="#project-demo">3.1. Project Demo</a>
+  <ul class="collapse">
+  <li><a href="#prerequisites" id="toc-prerequisites" class="nav-link" data-scroll-target="#prerequisites">Prerequisites</a></li>
+  </ul></li>
+  <li><a href="#configurations-and-connections" id="toc-configurations-and-connections" class="nav-link" data-scroll-target="#configurations-and-connections">3.2. Configurations and connections</a>
+  <ul class="collapse">
+  <li><a href="#profiles.yml" id="toc-profiles.yml" class="nav-link" data-scroll-target="#profiles.yml">3.2.1. profiles.yml</a></li>
+  <li><a href="#dbt_project.yml" id="toc-dbt_project.yml" class="nav-link" data-scroll-target="#dbt_project.yml">3.2.2. dbt_project.yml</a></li>
+  </ul></li>
+  <li><a href="#data-flow" id="toc-data-flow" class="nav-link" data-scroll-target="#data-flow">3.3 Data flow</a>
+  <ul class="collapse">
+  <li><a href="#source" id="toc-source" class="nav-link" data-scroll-target="#source">3.3.1. Source</a></li>
+  <li><a href="#snapshots" id="toc-snapshots" class="nav-link" data-scroll-target="#snapshots">3.3.2. Snapshots</a></li>
+  <li><a href="#staging" id="toc-staging" class="nav-link" data-scroll-target="#staging">3.3.3. Staging</a></li>
+  <li><a href="#marts" id="toc-marts" class="nav-link" data-scroll-target="#marts">3.3.4. Marts</a></li>
+  </ul></li>
+  <li><a href="#dbt-run" id="toc-dbt-run" class="nav-link" data-scroll-target="#dbt-run">3.4. dbt run</a></li>
+  <li><a href="#dbt-test" id="toc-dbt-test" class="nav-link" data-scroll-target="#dbt-test">3.5. dbt test</a></li>
+  <li><a href="#dbt-docs" id="toc-dbt-docs" class="nav-link" data-scroll-target="#dbt-docs">3.6. dbt docs</a></li>
+  <li><a href="#scheduling" id="toc-scheduling" class="nav-link" data-scroll-target="#scheduling">3.7. Scheduling</a></li>
+  </ul></li>
+  <li><a href="#conclusion" id="toc-conclusion" class="nav-link" data-scroll-target="#conclusion">4. Conclusion</a></li>
+  <li><a href="#further-reading" id="toc-further-reading" class="nav-link" data-scroll-target="#further-reading">5. Further reading</a></li>
+  <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references">6. References</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content quarto-banner-title-block" id="quarto-document-content">
+
+
+
+
+
+<section id="introduction" class="level2">
+<h2 class="anchored" data-anchor-id="introduction">1. Introduction</h2>
+<p>If you are a student, analyst, engineer, or anyone in the data space and are curious about what <code>dbt</code> is and how to use it. Then this post is for you.</p>
+<p>If you are keen to understand why dbt is widely used, please read <strong><a href="advantages-of-using-dbt-data-build-tool">this article</a></strong>.</p>
+</section>
+<section id="dbt-the-t-in-elt" class="level2">
+<h2 class="anchored" data-anchor-id="dbt-the-t-in-elt">2. Dbt, the T in ELT</h2>
+<p>In an ELT pipeline, the raw data is loaded(EL) into the data warehouse. Then the raw data is transformed into usable tables, using SQL queries run on the data warehouse.</p>
+<p><strong>Note:</strong> If you are interested in learning to write efficient SQL for data processing, checkout my e-book: <strong><a href="https://josephmachado.gumroad.com/l/analyticalsql">Efficient Data Processing in SQL</a></strong></p>
+<p>dbt provides an easy way to create, transform, and validate the data within a data warehouse. <code>dbt</code> does the T in ELT (Extract, Load, Transform) processes.</p>
+<p>In dbt, we work with <strong>models, which is a sql file with a select statement</strong>. These models can depend on other models, have tests defined on them, and can be created as tables or views. The names of models created by dbt are their file names. dbt uses the file names and its references in other files(aka models) to automatically define the data flow.</p>
+<p>E.g. The file <strong><a href="https://github.com/josephmachado/simple_dbt_project/blob/master/models/marts/core/dim_customers.sql">dim_customers.sql</a></strong> represents the model named <code>dim_customers</code>. This model depends on the models <strong><a href="https://github.com/josephmachado/simple_dbt_project/blob/master/models/staging/stg_eltool__customers.sql">stg_eltool__customers</a></strong> and <strong><a href="https://github.com/josephmachado/simple_dbt_project/blob/master/models/staging/stg_eltool__state.sql">stg_eltool__state</a></strong>. The <code>dim_customers</code> model can then be referenced in other model definitions.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode numberSource sql number-lines code-with-copy"><code class="sourceCode sql"><span id="cb1-1"><a href="#cb1-1"></a><span class="kw">with</span> customers <span class="kw">as</span> (</span>
+<span id="cb1-2"><a href="#cb1-2"></a>    <span class="kw">select</span> <span class="op">*</span></span>
+<span id="cb1-3"><a href="#cb1-3"></a>    <span class="kw">from</span> {{ <span class="fu">ref</span>(<span class="st">'stg_eltool__customers'</span>) }}</span>
+<span id="cb1-4"><a href="#cb1-4"></a>),</span>
+<span id="cb1-5"><a href="#cb1-5"></a>state <span class="kw">as</span> (</span>
+<span id="cb1-6"><a href="#cb1-6"></a>    <span class="kw">select</span> <span class="op">*</span></span>
+<span id="cb1-7"><a href="#cb1-7"></a>    <span class="kw">from</span> {{ <span class="fu">ref</span>(<span class="st">'stg_eltool__state'</span>) }}</span>
+<span id="cb1-8"><a href="#cb1-8"></a>)</span>
+<span id="cb1-9"><a href="#cb1-9"></a><span class="kw">select</span> c.customer_id,</span>
+<span id="cb1-10"><a href="#cb1-10"></a>    c.zipcode,</span>
+<span id="cb1-11"><a href="#cb1-11"></a>    c.city,</span>
+<span id="cb1-12"><a href="#cb1-12"></a>    c.state_code,</span>
+<span id="cb1-13"><a href="#cb1-13"></a>    s.state_name,</span>
+<span id="cb1-14"><a href="#cb1-14"></a>    c.datetime_created,</span>
+<span id="cb1-15"><a href="#cb1-15"></a>    c.datetime_updated,</span>
+<span id="cb1-16"><a href="#cb1-16"></a>    c.dbt_valid_from:<span class="ch">:TIMESTAMP</span> <span class="kw">as</span> valid_from,</span>
+<span id="cb1-17"><a href="#cb1-17"></a>    <span class="cf">CASE</span></span>
+<span id="cb1-18"><a href="#cb1-18"></a>        <span class="cf">WHEN</span> c.dbt_valid_to <span class="kw">IS</span> <span class="kw">NULL</span> <span class="cf">THEN</span> <span class="st">'9999-12-31'</span>:<span class="ch">:TIMESTAMP</span></span>
+<span id="cb1-19"><a href="#cb1-19"></a>        <span class="cf">ELSE</span> c.dbt_valid_to:<span class="ch">:TIMESTAMP</span></span>
+<span id="cb1-20"><a href="#cb1-20"></a>    <span class="cf">END</span> <span class="kw">as</span> valid_to</span>
+<span id="cb1-21"><a href="#cb1-21"></a><span class="kw">from</span> customers c</span>
+<span id="cb1-22"><a href="#cb1-22"></a>    <span class="kw">join</span> state s <span class="kw">on</span> c.state_code <span class="op">=</span> s.state_code</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>We can <strong>define tests to be run on processed data</strong> using dbt. Dbt allows us to create 2 types of tests, they are</p>
+<ol type="1">
+<li><code>Generic tests</code>: Unique, not_null, accepted_values, and relationships tests per column defined in YAML files. E.g. see <strong><a href="https://github.com/josephmachado/simple_dbt_project/blob/master/models/marts/core/core.yml">core.yml</a></strong></li>
+<li><code>Bespoke (aka one-off) tests</code>: Sql scripts created under the <code>tests</code> folder. They can be any query. They are successful if the sql scripts do not return any rows, else unsuccessful.</li>
+</ol>
+<p>E.g. The <strong><a href="https://github.com/josephmachado/simple_dbt_project/blob/master/models/marts/core/core.yml">core.yml</a></strong> file contains tests for <code>dim_customers</code> and <code>fct_orders</code> models.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode numberSource yml number-lines code-with-copy"><code class="sourceCode yaml"><span id="cb2-1"><a href="#cb2-1"></a><span class="fu">version</span><span class="kw">:</span><span class="at"> </span><span class="dv">2</span></span>
+<span id="cb2-2"><a href="#cb2-2"></a></span>
+<span id="cb2-3"><a href="#cb2-3"></a><span class="fu">models</span><span class="kw">:</span></span>
+<span id="cb2-4"><a href="#cb2-4"></a><span class="at">  </span><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> dim_customers</span></span>
+<span id="cb2-5"><a href="#cb2-5"></a><span class="at">    </span><span class="fu">columns</span><span class="kw">:</span></span>
+<span id="cb2-6"><a href="#cb2-6"></a><span class="at">      </span><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> customer_id</span></span>
+<span id="cb2-7"><a href="#cb2-7"></a><span class="at">        </span><span class="fu">tests</span><span class="kw">:</span></span>
+<span id="cb2-8"><a href="#cb2-8"></a><span class="at">          </span><span class="kw">-</span><span class="at"> not_null</span><span class="co"> # checks if customer_id column in dim_customers is not null</span></span>
+<span id="cb2-9"><a href="#cb2-9"></a><span class="at">  </span><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> fct_orders</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="project" class="level2">
+<h2 class="anchored" data-anchor-id="project">3. Project</h2>
+<p>We are asked by the marketing team to create a denormalized table <code>customer_orders</code>, with information about every order placed by the customers. Let’s assume the <code>customers and orders</code> data are loaded into the warehouse by a process.</p>
+<p>The process used to bring these data into our data warehouse is the EL part. This can be done using a vendor service like <a href="https://fivetran.com/why-fivetran">Fivetran</a>, <a href="https://www.stitchdata.com/">Stitch</a>, or open-source services like <a href="https://www.singer.io/">Singer</a>, <a href="https://airbyte.io/">Airbyte</a> or using a custom service.</p>
+<p>Let’s see how our data is transformed into the final denormalized table.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="data_flow.png" class="img-fluid figure-img"></p>
+<figcaption>Data Flow</figcaption>
+</figure>
+</div>
+<p>We will follow data warehouse best practices like having <a href="../../post/What-and-Why-staging">staging tables</a>, testing, using <a href="../../post/how-to-join-fact-scd2-tables">slowly changing dimensions type 2</a> and naming conventions.</p>
+<section id="project-demo" class="level3">
+<h3 class="anchored" data-anchor-id="project-demo">3.1. Project Demo</h3>
+<p>Here is a demo of how to run this on CodeSpaces(click on the image below to open video on youtube): <a href="https://youtu.be/UEVuIKmx5X0"><img src="https://img.youtube.com/vi/UEVuIKmx5X0/maxresdefault.jpg" class="img-fluid" alt="dbt on codespaces demo"></a></p>
+<section id="prerequisites" class="level4">
+<h4 class="anchored" data-anchor-id="prerequisites">Prerequisites</h4>
+<ol type="1">
+<li><a href="https://docs.astral.sh/uv/">uv</a></li>
+<li><a href="https://git-scm.com/book/en/v2/Getting-Started-Installing-Git">git</a></li>
+</ol>
+<p>Clone the git repo as shown below:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1"></a><span class="fu">git</span> clone https://github.com/josephmachado/simple_dbt_project.git</span>
+<span id="cb3-2"><a href="#cb3-2"></a><span class="bu">cd</span> simple_dbt_project</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Setup python virtual environment as shown below:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1"></a><span class="fu">rm</span> <span class="at">-rf</span> .venv</span>
+<span id="cb4-2"><a href="#cb4-2"></a><span class="ex">uv</span> python install 3.13</span>
+<span id="cb4-3"><a href="#cb4-3"></a><span class="ex">uv</span> venv <span class="at">--python</span> 3.13</span>
+<span id="cb4-4"><a href="#cb4-4"></a><span class="ex">uv</span> sync</span>
+<span id="cb4-5"><a href="#cb4-5"></a><span class="bu">source</span> .venv/bin/activate</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Run dbt commands as shown below:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1"></a><span class="ex">dbt</span> clean</span>
+<span id="cb5-2"><a href="#cb5-2"></a><span class="ex">dbt</span> deps</span>
+<span id="cb5-3"><a href="#cb5-3"></a><span class="ex">dbt</span> snapshot</span>
+<span id="cb5-4"><a href="#cb5-4"></a><span class="ex">dbt</span> run </span>
+<span id="cb5-5"><a href="#cb5-5"></a><span class="ex">dbt</span> test</span>
+<span id="cb5-6"><a href="#cb5-6"></a><span class="ex">dbt</span> docs generate</span>
+<span id="cb5-7"><a href="#cb5-7"></a><span class="ex">dbt</span> docs serve</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Go to <a href="http://localhost:8080">http://localhost:8080</a> to see the dbt documentation. If you are running this on GitHub CodeSpaces the port 8080 will be open automatically. Press Ctrl + c to stop the document server.</p>
+<p>In our project folder you will see the following folders.</p>
+<pre><code>.
+├── analysis
+├── data
+├── macros
+├── models
+│   ├── marts
+│   │   ├── core
+│   │   └── marketing
+│   └── staging
+├── snapshots
+└── tests</code></pre>
+<ol type="1">
+<li><code>analysis</code>: Any <code>.sql</code> files found in this folder will be compiled to raw sql when you run <code>dbt compile</code>. They will not be run by dbt but can be copied into any tool of choice.</li>
+<li><code>data</code>: We can store raw data that we want to be loaded into our data warehouse. This is typically used to store small mapping data.</li>
+<li><code>macros</code>: Dbt allows users to create macros, which are sql based functions. These macros can be reused across our project.</li>
+</ol>
+<p>We will go over the <code>models</code>, <code>snapshots</code>, and <code>tests</code> folders in the below sections.</p>
+<p><strong>Note</strong>: The project repository has advanced features which are explained in the <a href="../../post/uplevel-dbt-workflow">uplevel dbt workflow article</a>. It is recommended to read this tutorial first before diving into the advanced features specified in the <a href="../../post/uplevel-dbt-workflow">uplevel dbt workflow article</a> article.</p>
+</section>
+</section>
+<section id="configurations-and-connections" class="level3">
+<h3 class="anchored" data-anchor-id="configurations-and-connections">3.2. Configurations and connections</h3>
+<p>Let’s set the warehouse connections and project settings.</p>
+<section id="profiles.yml" class="level4">
+<h4 class="anchored" data-anchor-id="profiles.yml">3.2.1. profiles.yml</h4>
+<p>Dbt requires a <code>profiles.yml</code> file to contain data warehouse connection details. We have defined the warehouse connection details at <code>./profiles.yml</code>.</p>
+<p>The <code>target</code> variable defines the environment. The default is dev. We can have multiple targets, which can be specified when running <code>dbt</code> commands.</p>
+<p>The profile is <code>sde_dbt_tutorial</code>. The <code>profiles.yml</code> file can contain multiple profiles for when you have more than one dbt project.</p>
+</section>
+<section id="dbt_project.yml" class="level4">
+<h4 class="anchored" data-anchor-id="dbt_project.yml">3.2.2. dbt_project.yml</h4>
+<p>In this file, you can define the profile to be used and the paths for different types of files (see <code>*-paths</code>).</p>
+<p>Materialization is a variable that controls how dbt creates a model. By default, every model will be a view. This can be overridden in <code>dbt_project.yml</code>. We have set the models under <code>models/marts/core/</code> to materialize as tables.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode numberSource yml number-lines code-with-copy"><code class="sourceCode yaml"><span id="cb7-1"><a href="#cb7-1"></a><span class="co"># Configuring models</span></span>
+<span id="cb7-2"><a href="#cb7-2"></a><span class="fu">models</span><span class="kw">:</span></span>
+<span id="cb7-3"><a href="#cb7-3"></a><span class="at">    </span><span class="fu">sde_dbt_tutorial</span><span class="kw">:</span></span>
+<span id="cb7-4"><a href="#cb7-4"></a><span class="co">        # Applies to all files under models/marts/core/</span></span>
+<span id="cb7-5"><a href="#cb7-5"></a><span class="at">        </span><span class="fu">marts</span><span class="kw">:</span></span>
+<span id="cb7-6"><a href="#cb7-6"></a><span class="at">            </span><span class="fu">core</span><span class="kw">:</span></span>
+<span id="cb7-7"><a href="#cb7-7"></a><span class="at">                </span><span class="fu">materialized</span><span class="kw">:</span><span class="at"> table</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+</section>
+<section id="data-flow" class="level3">
+<h3 class="anchored" data-anchor-id="data-flow">3.3 Data flow</h3>
+<p>We will see how the customer_orders table is created from the source tables. These transformations follow warehouse and dbt best practices.</p>
+<section id="source" class="level4">
+<h4 class="anchored" data-anchor-id="source">3.3.1. Source</h4>
+<p>Source tables refer to tables loaded into the warehouse by an EL process. Since dbt did not create them, we have to define them. This definition enables referring to the source tables using the <a href="https://docs.getdbt.com/docs/building-a-dbt-project/using-sources/#using-sources">source</a> function. For e.g.&nbsp;<code>{ source('warehouse', 'orders') }</code> refers to the <code>warehouse.orders</code> table. We can also define tests to ensure that the source data is clean.</p>
+<ul>
+<li>Source definition: <strong><a href="https://github.com/josephmachado/simple_dbt_project/blob/master/models/staging/src_eltool.yml">/models/staging/src_eltool.yml</a></strong></li>
+<li>Test definitions: <strong><a href="https://github.com/josephmachado/simple_dbt_project/blob/1ba209ba6e417b689bd33b946d7925e548387069/models/staging/src_eltool.yml#L22-L25">/models/staging/src_eltool.yml</a></strong></li>
+</ul>
+</section>
+<section id="snapshots" class="level4">
+<h4 class="anchored" data-anchor-id="snapshots">3.3.2. Snapshots</h4>
+<p>A business entity’s attributes change over time. These changes should be captured in our data warehouse. E.g. a user may move to a new address. This is called slowly changing dimensions, in data warehouse modeling.</p>
+<p>Read <strong><a href="how-to-join-fact-scd2-tables">this article</a></strong> to understand the importance of storing historical data changes, and what slowly changing dimensions are.</p>
+<p>Dbt allows us to easily create these slowly changing dimension tables (type 2) using the snapshot feature. When creating a snapshot, we need to define the database, schema, strategy, and columns to identify row updates.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb8-1"><a href="#cb8-1"></a><span class="ex">dbt</span> snapshot</span>
+<span id="cb8-2"><a href="#cb8-2"></a><span class="co"># alternative run the command 'just snapshot'</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>dbt creates a snapshot table on the first run, and on consecutive runs will check for changed values and update older rows. We simulate this as shown below</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb9-1"><a href="#cb9-1"></a><span class="co"># Remove header from ./raw_data/customers_new.csv</span></span>
+<span id="cb9-2"><a href="#cb9-2"></a><span class="co"># and append it to ./raw_data/customers.csv</span></span>
+<span id="cb9-3"><a href="#cb9-3"></a><span class="bu">echo</span> <span class="st">""</span> <span class="op">&gt;&gt;</span> ./raw_data/customers.csv</span>
+<span id="cb9-4"><a href="#cb9-4"></a><span class="fu">tail</span> <span class="at">-n</span> +2 ./raw_data/customer_new.csv <span class="op">&gt;&gt;</span> ./raw_data/customers.csv</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Run the snapshot command again</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb10-1"><a href="#cb10-1"></a><span class="ex">dbt</span> snapshot</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Raw data (raw_layer.customer) &amp; Snapshot table (snapshots.customers_snapshot) <img src="customer_scd2.png" class="img-fluid" alt="snapshots.customers_snapshot"></p>
+<p>The row with zipcode 59655 had its <code>dbt_valid_to</code> column updated. The dbt <code>from</code> and <code>to</code> columns represent the time range when the data in that row is representative of customer 82.</p>
+<ul>
+<li>Model definition: <strong><a href="https://github.com/josephmachado/simple_dbt_project/blob/master/snapshots/customers.sql">/snapshots/customers.sql</a></strong></li>
+</ul>
+</section>
+<section id="staging" class="level4">
+<h4 class="anchored" data-anchor-id="staging">3.3.3. Staging</h4>
+<p>The staging area is where <strong>raw data is cast into correct data types, given consistent column names, and prepared to be transformed into models used by end-users</strong>.</p>
+<p>You might have noticed the <code>eltool</code> in the staging model names. If we use Fivetran to EL data, our models will be named <code>stg_fivetran__orders</code> and the YAML file will be <code>stg_fivetran.yml</code>.</p>
+<p>In <code>stg_eltool__customers.sql</code> we use the <code>ref</code> function instead of the <code>source</code> function because this model is derived from the <code>snapshot</code> model. In dbt, we can use the ref function to refer to any models created by dbt.</p>
+<ul>
+<li>Test definitions: <strong><a href="https://github.com/josephmachado/simple_dbt_project/blob/master/models/staging/stg_eltool.yml">/models/staging/stg_eltool.yml</a></strong></li>
+<li>Model definitions: <strong><a href="https://github.com/josephmachado/simple_dbt_project/blob/master/models/staging/stg_eltool__customers.sql">/models/staging/stg_eltool__customers.sql</a>,<a href="https://github.com/josephmachado/simple_dbt_project/blob/master/models/staging/stg_eltool__orders.sql">stg_eltool__orders.sql</a>,<a href="https://github.com/josephmachado/simple_dbt_project/blob/master/models/staging/stg_eltool__state.sql">stg_eltool__state.sql</a></strong></li>
+</ul>
+</section>
+<section id="marts" class="level4">
+<h4 class="anchored" data-anchor-id="marts">3.3.4. Marts</h4>
+<p>Marts consist of the core tables for end-users and business vertical-specific tables. In our example, we have a marketing department-specific folder to defined the model requested by marketing.</p>
+<section id="core" class="level5">
+<h5 class="anchored" data-anchor-id="core">3.3.4.1. Core</h5>
+<p>The core defines the fact and dimension models to be used by end-users. The fact and dimension models are materialized as tables, for performance on frequent use. The fact and dimension models are based on <a href="https://www.kimballgroup.com/2003/01/fact-tables-and-dimension-tables/">kimball dimensional model</a>.</p>
+<ul>
+<li>Test definitions: <strong><a href="https://github.com/josephmachado/simple_dbt_project/blob/master/models/marts/core/core.yml">/models/marts/core/core.yml</a></strong></li>
+<li>Model definitions: <strong><a href="https://github.com/josephmachado/simple_dbt_project/blob/master/models/marts/core/dim_customers.sql">/models/staging/dim_customers</a>,<a href="https://github.com/josephmachado/simple_dbt_project/blob/master/models/marts/core/fct_orders.sql">fct_orders.sql</a></strong></li>
+</ul>
+<p>Dbt offers four generic tests, unique, not_null, accepted_values, and relationships. We can create one-off (aka bespoke) tests under the <code>Tests</code> folder. Let’s create a sql test script that checks if any of the customer rows were duplicated or missed. If the query returns one or more records, the tests will fail. Understanding this script is left as an exercise for the reader.</p>
+<ul>
+<li>One-off test: <strong><a href="https://github.com/josephmachado/simple_dbt_project/blob/master/tests/assert_customer_dimension_has_no_row_loss.sql">/tests/assert_customer_dimension_has_no_row_loss.sql</a></strong></li>
+</ul>
+</section>
+<section id="marketing" class="level5">
+<h5 class="anchored" data-anchor-id="marketing">3.3.4.2. Marketing</h5>
+<p>In this section, we define the models for <code>marketing</code> end users. A project can have multiple business verticals. Having one folder per business vertical provides an easy way to organize the models.</p>
+<ul>
+<li>Test definitions: <strong><a href="https://github.com/josephmachado/simple_dbt_project/blob/master/models/marts/marketing/marketing.yml">/models/marts/marketing/marketing.yml</a></strong></li>
+<li>Model definitions: <strong><a href="https://github.com/josephmachado/simple_dbt_project/blob/master/models/marts/marketing/customer_orders.sql">/models/marts/marketing/customer_orders.sql</a></strong></li>
+</ul>
+</section>
+</section>
+</section>
+<section id="dbt-run" class="level3">
+<h3 class="anchored" data-anchor-id="dbt-run">3.4. dbt run</h3>
+<p>We have the necessary model definitions in place. Let’s create the models.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb11-1"><a href="#cb11-1"></a><span class="ex">dbt</span> snapshot <span class="co"># just snapshot</span></span>
+<span id="cb11-2"><a href="#cb11-2"></a><span class="ex">dbt</span> run </span>
+<span id="cb11-3"><a href="#cb11-3"></a><span class="co"># Finished running 5 view models, 2 table models, 2 hooks in 0 hours 0 minutes and 3.22 seconds (3.22s).</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The <code>stg_eltool__customers</code> model requires <code>snapshots.customers_snapshot</code> model. But snapshots are not created on <code>dbt run</code> ,so we run <code>dbt snapshot</code> first.</p>
+<p>Our staging and marketing models are as materialized views, and the two core models are materialized as tables.</p>
+<p><strong>The snapshot command should be executed independently from the run command</strong> to keep snapshot tables up to date. If snapshot tables are stale, the models will be incorrect. There is snapshot freshness monitoring in <a href="https://docs.getdbt.com/docs/dbt-cloud/using-dbt-cloud/cloud-snapshotting-source-freshness/#source-freshness-snapshot-frequency">dbt cloud UI</a>.</p>
+</section>
+<section id="dbt-test" class="level3">
+<h3 class="anchored" data-anchor-id="dbt-test">3.5. dbt test</h3>
+<p>With the models defined, we can run tests on them. Note that, unlike standard testing, these tests run after the data has been processed. You can run tests as shown below.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb12-1"><a href="#cb12-1"></a><span class="ex">dbt</span> test <span class="co"># or run "just test"</span></span>
+<span id="cb12-2"><a href="#cb12-2"></a><span class="co"># Finished running 14 tests...</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="dbt-docs" class="level3">
+<h3 class="anchored" data-anchor-id="dbt-docs">3.6. dbt docs</h3>
+<p>One of the powerful features of dbt is its docs. To generate documentation and serve them, run the following commands:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb13-1"><a href="#cb13-1"></a><span class="ex">dbt</span> docs generate</span>
+<span id="cb13-2"><a href="#cb13-2"></a><span class="ex">dbt</span> docs serve</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>You can visit <code>http://localhost:8080</code> to see the documentation. Navigate to <code>customer_orders</code> within the <code>sde_dbt_tutorial</code> project in the left pane. Click on the view lineage graph icon on the lower right side. The lineage graph shows the dependencies of a model. You can also see the tests defined, descriptions (set in the corresponding YAML file), and the compiled sql statements.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="customer_orders_lg.png" class="img-fluid figure-img"></p>
+<figcaption>our project structure</figcaption>
+</figure>
+</div>
+</section>
+<section id="scheduling" class="level3">
+<h3 class="anchored" data-anchor-id="scheduling">3.7. Scheduling</h3>
+<p>We have seen how to create snapshots, models, run tests and generate documentation. These are all commands run via the cli. Dbt compiles the models into sql queries under the <code>target</code> folder (not part of git repo) and executes them on the data warehouse.</p>
+<p>To schedule dbt runs, snapshots, and tests we need to use a scheduler. Dbt cloud is a great option to do easy scheduling. Checkout <strong><a href="cicd-dbt.md/#schedule-jobs&quot;">this article</a></strong> to learn how to schedule jobs with dbt cloud. The dbt commands can be run by other popular schedulers like cron, Airflow, Dagster, etc.</p>
+</section>
+</section>
+<section id="conclusion" class="level2">
+<h2 class="anchored" data-anchor-id="conclusion">4. Conclusion</h2>
+<p>Dbt is a great choice to build your ELT pipelines. Combining data warehouse best practices, testing, documentation, ease of use, <strong><a href="cicd-dbt">data CI/CD</a></strong>, <a href="https://discourse.getdbt.com/">community support</a> and a great cloud offering, dbt has set itself up as an essential tool for data engineers. <strong>Learning and understanding dbt can significantly improve your odds of landing a DE job</strong> as well.</p>
+<p>To recap, we went over</p>
+<ol type="1">
+<li>Dbt project structure</li>
+<li>Setting up connections</li>
+<li>Generating SCD2 (aka snapshots) with dbt</li>
+<li>Generating models following best practices</li>
+<li>Testing models</li>
+<li>Generating and viewing documentation</li>
+</ol>
+<p>dbt can help you make your ELT pipelines stable and development fun. If you have any questions or comments, please leave them in the comment section below.</p>
+</section>
+<section id="further-reading" class="level2">
+<h2 class="anchored" data-anchor-id="further-reading">5. Further reading</h2>
+<ol type="1">
+<li><a href="cicd-dbt">dbt CI/CD</a></li>
+<li><a href="advantages-of-using-dbt-data-build-tool">Why use dbt?</a></li>
+<li><a href="elt-vs-etl">ETL v ELT</a></li>
+<li><a href="how-to-test-sql-using-dbt">Unit test SQL in dbt</a></li>
+<li><a href="build-a-simple-data-engineering-platform">Simple data platform with Stitch and dbt</a></li>
+</ol>
+</section>
+<section id="references" class="level2">
+<h2 class="anchored" data-anchor-id="references">6. References</h2>
+<ol type="1">
+<li><a href="https://docs.getdbt.com/docs/building-a-dbt-project/snapshots/#snapshot-query-best-practices">dbt snapshot best practices</a></li>
+<li><a href="https://discourse.getdbt.com/t/how-we-structure-our-dbt-projects/355">dbt project structure</a></li>
+</ol>
+
+
+</section>
+
+<a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> Back to top</a></main> <!-- /main -->
+<script defer="" data-uid="173f3eb901" src="https://astounding-architect-5764.kit.com/173f3eb901/index.js"></script>
+<!-- Newsletter Signup Form -->
+<div class="newsletter-signup">
+  <script defer="" data-uid="41a2f91930" src="https://astounding-architect-5764.kit.com/41a2f91930/index.js"></script>
+</div>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/startdataengineering\.com");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+            // target, if specified
+            link.setAttribute("target", "_blank");
+            if (link.getAttribute("rel") === null) {
+              link.setAttribute("rel", "noopener");
+            }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<input type="hidden" id="giscus-base-theme" value="light">
+<input type="hidden" id="giscus-alt-theme" value="dark">
+<script>
+  function loadGiscus() {
+    // Function to get the theme based on body class
+    const getTheme = () => {
+      let baseTheme = document.getElementById('giscus-base-theme').value;
+      let altTheme = document.getElementById('giscus-alt-theme').value;
+      return document.body.classList.contains('quarto-dark') ? altTheme : baseTheme;
+    };
+    const script = document.createElement("script");
+    script.src = "https://giscus.app/client.js";
+    script.async = true;
+    script.dataset.repo = "josephmachado/startdataengineering_comments";
+    script.dataset.repoId = "R_kgDOP6qS0Q";
+    script.dataset.category = "Announcements";
+    script.dataset.categoryId = "DIC_kwDOP6qS0c4CwH2Z";
+    script.dataset.mapping = "title";
+    script.dataset.reactionsEnabled = "1";
+    script.dataset.emitMetadata = "0";
+    script.dataset.inputPosition = "top";
+    script.dataset.theme = getTheme();
+    script.dataset.lang = "en";
+    script.crossOrigin = "anonymous";
+    // Append the script to the desired div instead of at the end of the body
+    document.getElementById("quarto-content").appendChild(script);
+  }
+  loadGiscus();
+</script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p>Copyright 2025, StartDataEngineering</p>
+</div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+
+
+<script src="../../site_libs/quarto-html/zenscroll-min.js" defer></script>
+</body></html>
