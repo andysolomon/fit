@@ -13,6 +13,8 @@
 | 5 | [Entity/Object Schema Design](./05-schema-design/README.md) | 🟡 Medium | [ ] |
 | 6 | [Real-time Data Pipelines](./06-data-pipelines/README.md) | 🟡 Medium | [ ] |
 | 7 | [AI Coding Assistants](./07-ai-tools/README.md) | 🟢 Nice | [ ] |
+| 8 | [GraphQL & Entity Frameworks (DDD)](./08-graphql-entities/README.md) | 🔴 High | [ ] |
+| 9 | [Salesforce Migration & Reporting](./09-salesforce-migration/README.md) | 🔴 High | [ ] |
 
 ### Hands-on Practice
 
