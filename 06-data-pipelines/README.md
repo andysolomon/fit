@@ -5,176 +5,398 @@ description: "Deep research on ETL/ELT, CDC, stream processing, and data pipelin
 
 # Real-time Data Pipelines Mastery
 
-Deep research on data pipeline concepts, tools, and architecture for data engineering interview preparation.
+Comprehensive resources for data pipeline interview preparation covering ETL/ELT patterns, CDC, stream processing, and orchestration.
+
+## Table of Contents
+
+- [Books & Free PDFs](#books--free-pdfs)
+- [ETL vs ELT](#etl-vs-elt)
+- [Change Data Capture (CDC)](#change-data-capture-cdc)
+- [Stream Processing](#stream-processing)
+- [Pipeline Architecture Patterns](#pipeline-architecture-patterns)
+- [Data Pipeline Tools](#data-pipeline-tools)
+- [Fault Tolerance & Exactly-Once Processing](#fault-tolerance--exactly-once-processing)
+- [Data Quality & Validation](#data-quality--validation)
+- [Orchestration Tools](#orchestration-tools)
+- [Learning Resources & GitHub Repos](#learning-resources--github-repos)
 
 ---
 
-## 📚 Books & Free PDFs
+## Books & Free PDFs
 
-- [Kafka: The Definitive Guide (2nd Ed) — Confluent Free Resource](https://www.confluent.io/resources/ebook/kafka-the-definitive-guide/) — Official free ebook from Confluent engineers covering Kafka design, reliability, APIs, and production deployment
-- [Kafka: The Definitive Guide PDF — Free Computer Books](https://freecomputerbooks.com/Kafka-The-Definitive-Guide-Real-Time-Data-and-Stream-Processing-at-Scale.html) — Direct link to the free PDF version
-- [Data Pipelines Pocket Reference — O'Reilly](https://www.oreilly.com/library/view/data-pipelines-pocket/9781492087823/) — Comprehensive reference covering Airflow DAGs, orchestration, ELT pipelines, sensors, and advanced configurations
-- [Understanding ETL: Data Pipelines for Modern Data Architectures (Early Release) — DOKUMEN.PUB](https://dokumen.pub/understanding-etl-data-pipelines-for-modern-data-architectures-early-release-9781098159252.html) — Covers CDC, staging, streaming methods, message services, declarative vs imperative solutions
-- [ETL Data Pipelines Demystified 2026 — Amazon](https://www.amazon.com/Data-Pipelines-Demystified-2026-Architectures/dp/B0GTF92RHG) — Modern ETL/ELT architecture guide covering Airflow, dbt, Spark, and pipeline design patterns
-- [Top 10 Data Engineering Books — Understanding Data](https://understandingdata.com/posts/top-10-data-engineering-books/) — Curated list with reviews including Python data engineering and pipeline books
-- [The 3 Best Data Pipeline Books — Solutions Review](https://solutionsreview.com/data-integration/the-best-data-pipeline-books/) — Editor-selected pipeline books based on Amazon reviews and business value
-- [5 Books for Data Engineers — Towards Data Science](https://towardsdatascience.com/5-books-for-data-engineers-f174bc1e7906/) — Includes "Rebuilding Reliable Data Pipelines Through Modern Tools" by Ted Malaska
+### Free Official Documentation
+- [Apache Flink Documentation](https://nightlies.apache.org/flink/flink-docs-master/docs/dev/table/sql/gettingstarted/) - Official Flink SQL and streaming docs
+- [Apache Beam Programming Guide](https://beam.apache.org/documentation/programming-guide/) - Comprehensive Beam model guide
+- [Spark Structured Streaming Programming Guide](https://spark.apache.org/docs/latest/structured-streaming-programming-guide.html) - Official Spark streaming docs
+- [Kafka: The Definitive Guide (2nd Edition) - GitHub](https://github.com/melkhazen/Kafka-The-Definitive-Guide-2nd-Edition-pdf) - Free PDF of essential Kafka reference
 
----
-
-## 🔄 ETL vs ELT — Data Transformation Patterns
-
-- [Data Pipeline Architecture: ETL, ELT, and Streaming Patterns — Calmops](https://calmops.com/software-engineering/data-pipeline-architecture-etl-elt-streaming/) — Comprehensive guide covering ETL vs ELT trade-offs, modern architectures, Airflow, Kafka, dbt
-- [ETL Frameworks in 2026 for Future-Proof Data Pipelines — Integrate.io](https://www.integrate.io/blog/etl-frameworks-in-2025-designing-robust-future-proof-data-pipelines/) — Key principles for building effective, scalable ETL frameworks
-- [Understanding ETL vs ELT — Key Differences](https://www.integrate.io/blog/understanding-etl-vs-elt-key-differences/) — When to use ETL vs ELT with cloud data warehouse considerations
-- [dbt (Data Build Tool) Tutorial — Start Data Engineering](https://www.startdataengineering.com/post/dbt-data-build-tool-tutorial/) — Hands-on ELT project simulation using dbt
-- [DBT ETL: Learn How It Works for Building Data Pipelines — Portable.io](https://portable.io/learn/dbt-etl) — How dbt handles ETL/ELT with data modeling, validation, and version control
-- [Wikipedia: Data Build Tool](https://en.wikipedia.org/wiki/Data_build_tool) — Analytics engineering transformation in ELT workflows
-- [DBT Beginner’s Guide 2026 — Data Engineer Academy](https://dataengineeracademy.com/blog/dbt-tool-beginners-guide/) — dbt project setup, SQL transformations, and configurations
-- [Mastering dbt: Data Transformation & ETL Pipelines — Orchestra](https://community.getorchestra.io/dbt/mastering-dbt-data-transformation-etl-pipelines/)
+### Recommended Books
+- [Building ETL Pipelines with Python](https://www.oreilly.com/library/view/building-etl-pipelines/9781804615256/) - Packt/O'Reilly, 2023
+- [Designing Data-Intensive Applications](https://dataintensive.net/) - Martin Kleppmann (essential for distributed systems concepts)
+- [Streaming Systems](https://www.oreilly.com/library/view/streaming-systems/9781491983874/) - O'Reilly (covers Flink, Beam, SQL)
 
 ---
 
-## 🔍 Change Data Capture (CDC)
+## ETL vs ELT
 
-- [Debezium — Official Site](https://debezium.io/) — Open source distributed CDC platform; monitor your databases and apps can respond to all inserts, updates, and deletes
-- [Debezium GitHub Repository](https://github.com/debezium/debezium) — Official open source CDC for MySQL, PostgreSQL, MongoDB, SQL Server, Db2, Oracle
-- [Apache Flink CDC — GitHub](https://github.com/apache/flink-cdc) — Streaming data integration tool that supports CDC sources with on-the-fly transformations, routing, filtering
-- [PostgreSQL Change Data Capture Using Debezium — GitHub (canertosuner)](https://github.com/canertosuner/postgresql-change-data-capture-using-debezium)
-- [CDC with Debezium & PostgreSQL — GitHub (rbiedrawa)](https://github.com/rbiedrawa/cdc-postgres) — Docker Compose demo for full CDC infrastructure (Kafka Connect, Debezium, PostgreSQL)
-- [CDC-MySQL-Debezium-PostgreSQL — GitHub (amanlonare)](https://github.com/AmanLonare/CDC-MySQL-Debezium-PostgreSQL) — Streaming changes from MySQL to PostgreSQL in near real-time
-- [Change Data Capture Architecture Using Debezium, Postgres, and Kafka — DZone](https://dzone.com/articles/change-data-capture-architecture-using-debezium-po) — Guide using Debezium, PostgreSQL, and Azure Event Hubs (Kafka)
-- [Postgres Change Data Capture Using Debezium — GitHub (jessepinkman9900)](https://github.com/jessepinkman9900/postgres-cdc)
-- [Change Data Capture with Debezium & PostgreSQL — PoC GitHub (.NET)](https://github.com/sezRR/poc-cdc-debezium-dotnet-postgres)
-- [CDC with Debezium and PostgreSQL — GitHub (Limookiplimo)](https://github.com/Limookiplimo/Change-data-capture)
+### Core Concepts
+- **ETL (Extract, Transform, Load)**: Transform data before loading to destination
+- **ELT (Extract, Load, Transform)**: Load raw data first, transform in destination warehouse
+- ELT leverages cloud data warehouse compute for cheaper transformations
+- ETL preferred when: data needs cleaning before loading, compliance requires filtering
 
----
+### Learning Resources
+- [What is ELT?](https://www.getdbt.com/blog/elt-pipeline) - dbt Labs guide
+- [Building ETL Pipelines with dbt](https://www.getorchestra.io/guides/building-etl-pipelines-with-dbt-a-comprehensive-guide) - Comprehensive Orchestra guide
+- [dbt Tutorial for Beginners](https://www.startdataengineering.com/post/dbt-data-build-tool-tutorial/) - Start Data Engineering tutorial
 
-## ⚡ Stream Processing
-
-- [Apache Flink vs Kafka Streams vs Spark Structured Streaming — OneHouse](https://www.onehouse.ai/blog/apache-spark-structured-streaming-vs-apache-flink-vs-apache-kafka-streams-comparing-stream-processing-engines) — Detailed side-by-side comparison of the three major engines
-- [A Side-by-Side Comparison of Apache Spark and Apache Flink — AWS Big Data Blog](https://aws.amazon.com/blogs/big-data/a-side-by-side-comparison-of-apache-spark-and-apache-flink-for-common-streaming-use-cases/) — When to use Spark vs Flink with practical use cases
-- [Stream Processing Tools Compared: Flink, Kafka Streams, Spark — Streamkap](https://streamkap.com/resources-and-guides/stream-processing-tools-compared) — TL;DR: Flink leads for stateful processing, Kafka Streams for Kafka-native apps, Spark for existing Spark teams
-- [Spark Streaming vs Apache Flink: Modern Stream Processing Compared — Confluent](https://www.confluent.io/compare/spark-streaming-vs-flink/) — Exactly-once semantics, recovery, micro-batch vs continuous processing
-- [The Stream Processing Showdown: Kafka Streams vs Flink vs Spark — Medium](https://medium.com/@balaji.rajan.ts/the-stream-processing-showdown-kafka-streams-vs-flink-vs-spark-99736ad2de76) — Design philosophies, deployment models, and optimal use cases
-- [Real-time Data Processing: Flink vs Spark vs Kafka Streams — ZuniWeb](https://zuniweb.com/blog/real-time-data-processing-frameworks-flink-vs-spark-structured-streaming-vs-kafka-streams/) — Latency goals, windowing needs, state management complexity
-- [Comparing Apache Flink and Spark for Modern Stream Data Processing — Decodable](https://www.decodable.co/blog/comparing-apache-flink-and-spark-for-modern-stream-data-processing) — Unaligned checkpoints, idle streams, data skew handling
-- [Data Pipelines & ETL — Apache Flink (Official Docs)](https://nightlies.apache.org/flink/flink-docs-master/docs/learn-flink/etl/) — Official Flink tutorial on implementing ETL pipelines
-- [Real-time Data Architecture with Kafka, Flink, DW, K8s — GitHub](https://github.com/jorgermduarte/real-time-data-architecture-kafka-flink-dw-k8s) — Complete project demonstrating scalable real-time pipeline with Flink ETL to data warehouse
-- [Data Pipeline Evolution: Batch to Streaming with Apache Flink — GitHub (Aiven Labs)](https://github.com/Aiven-Labs/data-pipeline-evolution-batch-streaming-apache-flink) — Step-by-step repo transforming batch pipeline to streaming in Flink
-- [Building a Data Pipeline with Flink and Kafka — Baeldung](https://www.baeldung.com/kafka-flink-data-pipeline) — Tutorial with accompanying GitHub code
-- [Real-time Data Pipeline: Kafka, Flink, Iceberg, Trino — GitHub](https://github.com/abeltavares/real-time-data-pipeline) — Complete pipeline with Kafka, Flink, Iceberg, MinIO, Superset
-- [Stream Processing Guidelines and Examples — GitHub (raycad)](https://github.com/raycad/stream-processing) — Flink and Spark stream processing examples
-- [Confluent Kafka Examples & Demos — GitHub](https://github.com/confluentinc/examples) — Official Confluent demos including cp-demo (end-to-end streaming ETL with ksqlDB)
+### Tools
+- [dbt](https://www.getdbt.com/) - Data transformation in warehouses using SQL
+- [Airbyte](https://airbyte.com/) - Open-source ELT platform
+- [Fivetran](https://www.fivetran.com/) - Managed ELT/CDC platform
 
 ---
 
-## 🏗️ Pipeline Architecture Patterns
+## Change Data Capture (CDC)
 
-- [15 Data Pipeline Architecture Patterns Every Engineer Should Know — Medium](https://medium.com/@reliabledataengineering/15-data-pipeline-architecture-patterns-every-engineer-should-know-ef0cf67935cb) — Code examples for Lambda speed layer, batch/speed merge, and more
-- [Understanding Different Data Pipeline Architectures: Lambda, Kappa, Medallion, Delta — Medium](https://medium.com/@georgemichaeldagogomaynard/understanding-different-data-pipeline-architectures-lambda-kappa-medallion-and-delta-5feb35a32c38) — Comprehensive comparison of major architectures
-- [Lambda, Kappa, Delta Architectures for Data — SubraBytes](https://subrabytes.dev/dataarchitectures) — Visual breakdown of batch vs stream separation
-- [Kappa Architecture Overview with CDC, Pipeline and Event Streaming — DZone](https://dzone.com/articles/applying-kappa-architecture-to-make-data-available) — Architectural overview with CDC integration
-- [Kappa vs Lambda Architecture: A Complete Comparison — Chaos Genius](https://www.chaosgenius.io/blog/kappa-vs-lambda-architecture/)
-- [Kappa Architecture: A Data Engineering Perspective — Medium](https://medium.com/towards-data-engineering/data-processing-architectures-lambda-vs-kappa-for-big-data-8cc9a7edeffd)
-- [Lambda and Kappa Architecture — Medium](https://medium.com/@nydas/lambda-and-kappa-architecture-594c54d7c81f)
-- [Lambda Architecture vs Kappa Architecture in System Design — GeeksforGeeks](https://www.geeksforgeeks.org/system-design/lambda-architecture-vs-kappa-architecture-in-system-design/)
-- [15 Data Pipeline Architecture Patterns — Medium](https://medium.com/@reliabledataengineering/15-data-pipeline-architecture-patterns-every-engineer-should-know-ef0cf67935cb)
-- [Kappa vs Lambda Architecture — nexocode](https://nexocode.com/blog/posts/lambda-vs-kappa-architecture/)
-- [Lambda Architecture 101 — Chaos Genius](https://www.chaosgenius.io/blog/lambda-architecture/)
-- [Medallion Architecture — Azure Databricks / Microsoft Learn](https://learn.microsoft.com/en-us/azure/databricks/lakehouse/medallion) — Bronze (raw), Silver (cleaned), Gold (business-ready) layers
-- [What is Medallion Architecture — Databricks](https://www.databricks.com/blog/what-is-medallion-architecture)
-- [Medallion Architecture for Data Lakes: Complete Guide — ML4Devs](https://www.ml4devs.com/what-is/medallion-architecture/)
-- [Medallion Architecture: Bronze, Silver, Gold — Tacnode](https://tacnode.io/post/medallion-architecture)
-- [Medallion Architecture 101 — Flexera](https://www.flexera.com/blog/finops/medallion-architecture/)
-- [Implement Medallion Lakehouse Architecture in Fabric — Microsoft Learn](https://learn.microsoft.com/en-us/fabric/onelake/onelake-medallion-lakehouse-architecture)
-- [Medallion Architecture Explained: Bronze Silver Gold — PipelinePulse](https://pipelinepulse.dev/medallion-architecture-explained/) — Production code for every layer
-- [The Medallion Architecture — Dtyped](https://dtyped.com/demystifying-the-medallion-architecture/)
-- [Understanding ETL Data Pipelines for Modern Data Architectures (ORM Whitepaper PDF)](https://zdntzuxuw3xqvcia.public.blob.vercel-storage.com/whitepapers/orm-uetl.pdf) — Free whitepaper on modern data pipeline architectures
+### What is CDC?
+CDC captures database changes (INSERT, UPDATE, DELETE) and propagates them to downstream systems in real-time, enabling event-driven architectures without database coupling.
+
+### Implementation Patterns
+
+#### Log-Based CDC (Recommended)
+- Reads database transaction log for changes
+- No impact on source database performance
+- Supports real-time replication with low latency
+- **Tools**: Debezium, AWS DMS, Azure Data Factory
+
+#### Trigger-Based CDC
+- Uses database triggers to capture changes
+- Simpler to implement but impacts performance
+- Not recommended for high-volume systems
+
+#### Polling-Based CDC
+- Periodically queries source tables
+- Misses changes between polling intervals
+- Highest latency, lowest accuracy
+
+### CDC Implementation Guides
+- [How CDC Works - Confluent](https://www.confluent.io/blog/how-change-data-capture-works-patterns-solutions-implementation/) - Excellent comprehensive guide
+- [The CDC Design Pattern - Luis Soares](https://medium.com/@luishrsoares/the-change-data-capture-cdc-design-pattern-fa8d3adc964f)
+- [Debezium PostgreSQL Connector](https://debezium.io/documentation/reference/stable/connectors/postgresql.html) - Official docs
+- [Postgres CDC with Debezium - Step by Step](https://blog.sequinstream.com/postgres-cdc-with-debezium-complete-step-by-step-tutorial/)
+
+### Denormalization Patterns
+- **Materialized View**: Pre-join tables in database (recommended for relational sources)
+- **Outbox Pattern**: Separate table for events, avoids direct coupling
+- **Stream Application**: Denormalize in Flink/Kafka Streams consumer
+
+### Tools & Connectors
+- [Debezium](https://debezium.io/) - Open-source CDC framework (Postgres, MySQL, MongoDB, etc.)
+- [Debezium Server](https://debezium.io/documentation/reference/stable/debezium-server.html) - Lightweight CDC without Kafka Connect
+- [Confluent CDC Connectors](https://docs.confluent.io/cloud/current/connectors/) - Managed cloud connectors
+- [AWS DMS](https://aws.amazon.com/dms/) - AWS Database Migration Service
 
 ---
 
-## 🛠️ Data Pipeline Tools
+## Stream Processing
+
+### Apache Kafka
+- Distributed event streaming platform
+- Durable message storage with retention
+- Partitioned logs for parallelism
+- Exactly-once semantics with transactions
+
+**Resources:**
+- [Kafka: The Definitive Guide](https://github.com/melkhazen/Kafka-The-Definitive-Guide-2nd-Edition-pdf) - Free PDF
+- [Confluent Kafka Streams vs Spark](https://www.confluent.io/learn/kafka-streams-vs-spark/) - Comparison guide
+
+### Apache Flink
+- True streaming (no micro-batches)
+- Exactly-once processing guarantees
+- Sophisticated windowing (tumbling, sliding, session)
+- SQL support via Table API
+- Checkpointing with two-phase commit
+
+**Resources:**
+- [Flink Documentation](https://nightlies.apache.org/flink/flink-docs-master/)
+- [Getting Started with Flink SQL](https://www.confluent.io/blog/getting-started-with-apache-flink-sql/)
+- [Flink SQL Demo](https://flink.apache.org/2020/07/28/flink-sql-demo-building-an-end-to-end-streaming-application/)
+- [Rock the JVM: Streaming SQL with Flink](https://rockthejvm.com/articles/streaming-sql-with-apache-flink-introduction)
+
+### Apache Spark Structured Streaming
+- Micro-batch processing (~100-500ms latency)
+- Easier integration with Spark ecosystem
+- Good for teams already using Spark
+- Checkpoint-based recovery
+
+**Resources:**
+- [Structured Streaming Programming Guide](https://spark.apache.org/docs/latest/structured-streaming-programming-guide.html)
+- [Databricks Streaming Tutorial](https://www.databricks.com/spark/getting-started-with-apache-spark/streaming)
+- [Delta Lake Streaming Guide](https://delta.io/blog/structured-spark-streaming/)
+
+### Apache Beam
+- Unified batch/streaming model
+- Write once, run on Flink/Spark/Dataflow/etc.
+- PCollections, PTransforms, Pipeline concepts
+- Excellent for portability across runners
+
+**Resources:**
+- [Beam Programming Guide](https://beam.apache.org/documentation/programming-guide/) - Official comprehensive guide
+- [Beam at Google Cloud](https://docs.cloud.google.com/dataflow/docs/concepts/beam-programming-model)
+
+### Comparison Matrix
+
+| Feature | Flink | Spark Streaming | Kafka Streams | Beam |
+|---------|-------|----------------|---------------|------|
+| Processing Model | True Streaming | Micro-batch | True Streaming | Both |
+| Latency | Low (~100ms) | ~100-500ms | Low (~100ms) | Runner-dependent |
+| Exactly-Once | Yes (2PC) | Yes (checkpoint) | Yes (transactions) | Runner-dependent |
+| SQL Support | Excellent | Limited | Via ksqlDB | Via runners |
+| Complexity | High | Medium | Low | Medium |
+
+---
+
+## Pipeline Architecture Patterns
+
+### Lambda Architecture
+- **Batch Layer**: Processes historical data completely
+- **Speed Layer**: Processes real-time streaming data
+- **Serving Layer**: Merges results from both layers
+- Pros: Handles both batch and streaming, fault-tolerant
+- Cons: Complex, dual codebases, maintenance burden
+
+### Kappa Architecture
+- Single streaming pipeline for all data
+- Uses ordered, replayable streams (Kafka)
+- Simpler than Lambda, no batch/speed split
+- Good for scenarios where streaming can handle all use cases
+
+### Medallion Architecture (Lakehouse)
+- **Bronze**: Raw ingested data (immutable)
+- **Silver**: Cleaned, transformed data
+- **Gold**: Business-level aggregates, analytics-ready
+
+**Resources:**
+- [Medallion Architecture - Azure Databricks](https://learn.microsoft.com/en-us/azure/databricks/lakehouse/medallion)
+- [Medallion Architecture Guide](https://www.ml4devs.com/what-is/medallion-architecture/)
+- [Bronze/Silver/Gold - Databricks Blog](https://medium.com/@speaktoharisudhan/bronze-silver-gold-build-reliable-data-pipelines-with-medallion-architecture-by-databricks-ce17201b7bee)
+
+### Event-Driven Architecture
+- Decoupled services via event streams
+- CDC to liberate data from databases
+- Stream processing for enrichment
+- Event sourcing and CQRS patterns
+
+---
+
+## Data Pipeline Tools
 
 ### Stream Processing Engines
-- [Apache Kafka](https://kafka.apache.org/) — Distributed event streaming platform
-- [Apache Flink](https://flink.apache.org/) — Stateful stream processing with exactly-once semantics
-- [Apache Spark Structured Streaming](https://spark.apache.org/docs/latest/structured-streaming-programming-guide.html) — Micro-batch stream processing on top of Spark SQL
-- [Apache Kafka Streams](https://kafka.apache.org/documentation/streams/) — Lightweight client library for building streaming applications
-- [Apache Beam](https://beam.apache.org/) — Unified model for batch and streaming data processing; runs on Flink, Spark, Kafka, Dataflow
-- [Apache Pulsar](https://pulsar.apache.org/) — Distributed pub-sub and messaging system
-- [Redpanda](https://redpanda.com/) — Kafka-compatible streaming platform
+- [Apache Kafka](https://kafka.apache.org/) - Event streaming platform
+- [Apache Flink](https://flink.apache.org/) - Stateful stream processing
+- [Apache Spark](https://spark.apache.org/) - Unified analytics engine
+- [Apache Beam](https://beam.apache.org/) - Portable batch/streaming
+- [Kafka Streams](https://kafka.apache.org/documentation/streams/) - Lightweight stream processing library
 
-### Orchestration Tools
-- [Apache Airflow](https://airflow.apache.org/) — Platform to programmatically author, schedule, and monitor workflows (DAGs)
-- [Dagster](https://dagster.io/) — Data orchestration tool built around asset-based approach with strong testability and observability
-- [Prefect](https://www.prefect.io/) — Workflow orchestration with dynamic flows, hybrid execution, and runtime control (circuit-breakers, SLA alerting)
-- [Mage](https://www.mage.ai/) — Open-source data pipeline tool for ETL, transformation, and synchronization
-- [Orchestration Showdown: Dagster vs Prefect vs Airflow — ZenML](https://www.zenml.io/blog/orchestration-showdown-dagster-vs-prefect-vs-airflow)
-- [Data Pipeline Orchestration: Airflow vs Prefect vs Dagster — Calmops](https://calmops.com/data-engineering/data-pipeline-orchestration-airflow-prefect-dagster/)
-- [Dagster vs Airflow: Feature Comparison — Dagster Blog](https://dagster.io/blog/dagster-airflow)
-- [Dagster vs Prefect — Dagster.io](https://dagster.io/vs/dagster-vs-prefect)
-- [Airflow vs Dagster vs Prefect: Detailed Comparison — RisingWave](https://risingwave.com/blog/airflow-vs-dagster-vs-prefect-a-detailed-comparison/)
-- [Decoding Data Orchestration Tools — Free Agent Engineering](https://engineering.freeagent.com/2025/05/29/decoding-data-orchestration-tools-comparing-prefect-dagster-airflow-and-mage/)
+### Ingestion & CDC
+- [Debezium](https://debezium.io/) - Open-source CDC
+- [Kafka Connect](https://docs.confluent.io/platform/current/connect/) - Integration framework
+- [AWS DMS](https://aws.amazon.com/dms/) - Database migration
 
-### Data Integration / CDC
-- [Debezium](https://debezium.io/) — Open source CDC for MySQL, PostgreSQL, MongoDB, SQL Server, Oracle, Db2
-- [Apache Kafka Connect](https://kafka.apache.org/documentation/#connect) — Framework for connecting Kafka with external systems (sources and sinks)
-- [Flink CDC Connectors](https://github.com/apache/flink-cdc) — Connectors for streaming data integration from databases
+### Orchestration
+- [Apache Airflow](https://airflow.apache.org/) - Widely used workflow orchestration
+- [Prefect](https://www.prefect.io/) - Modern Python-based orchestration
+- [Dagster](https://dagster.io/) - Asset-focused orchestration
+- [Mage](https://www.mage.ai/) - Open-source data pipeline工具
 
-### Data Quality & Validation
-- [Great Expectations](https://greatexpectations.io/) — Open source Python library for data validation, documentation, and profiling
-- [Soda Data](https://www.soda.io/) — Data quality platform that monitors data health across your pipelines
-- [dbt Tests](https://docs.getdbt.com/docs/build/tests) — Built-in testing framework within dbt for data transformation validation
+**Comparison:**
+- [Orchestration Showdown: Dagster vs Prefect vs Airflow](https://www.zenml.io/blog/orchestration-showdown-dagster-vs-prefect-vs-airflow)
+- [Dagster vs Airflow](https://dagster.io/vs/dagster-vs-airflow)
+
+### Data Transformation
+- [dbt](https://www.getdbt.com/) - SQL-based transformation
+- [Apache Spark](https://spark.apache.org/) - Large-scale data processing
+- [DataFusion](https://datafusion.rs/) - Rust-based query engine
 
 ---
 
-## 🔒 Fault Tolerance & Exactly-Once Processing
+## Fault Tolerance & Exactly-Once Processing
 
-- [An Overview of End-to-End Exactly-Once Processing in Apache Flink — Flink Blog](https://flink.apache.org/2018/02/28/an-overview-of-end-to-end-exactly-once-processing-in-apache-flink-with-apache-kafka-too/) — Two-phase commit protocol for exactly-once semantics; detailed Chandy-Lamport snapshot algorithm
-- [Exactly-Once Semantics is Possible: Here's How Apache Kafka Does It — Confluent](https://www.confluent.io/blog/exactly-once-semantics-are-possible-heres-how-apache-kafka-does-it/) — Deep dive on Kafka's exactly-once implementation
-- [How to Implement Flink Exactly-Once Processing — OneUptime](https://oneuptime.com/blog/post/2026-01-28-flink-exactly-once-processing/view) — Practical guide covering checkpointing, two-phase commit, Kafka integration
-- [Exactly Once Semantics in Flink — Medium (@vamsiarchitect2020)](https://medium.com/@vamsiarchitect2020/exactly-once-semantics-in-flink-8cbb09011373) — Kafka producer configuration with `semantic=EXACTLY_ONCE`, consumer `ISOLATION_LEVEL_CONFIG`
-- [How We (Almost) Achieve End-to-End Exactly-Once Processing with Flink — Medium/CodeX](https://medium.com/codex/how-we-almost-achieve-end-to-end-exactly-once-processing-with-flink-28d2c013b5c1) — Chandy-Lamport snapshots, two-phase commit, external system integration
-- [Exactly-Once Semantics in Kafka — Conduktor](https://www.conduktor.io/glossary/exactly-once-semantics-in-kafka) — Flink's integration with Kafka transactional producers
-- [Kafka Interview Questions (100+) — We Create Problems](https://www.wecreateproblems.com/interview-questions/kafka-interview-questions) — Advanced Kafka topics including exactly-once, message retention, replication, partition rebalancing
-- [Top 50 Kafka Interview Questions — HiPeople](https://www.hipeople.io/interview-questions/kafka-interview-questions) — Kafka-Flink integration, fault-tolerance, exactly-once capabilities
+### What is Exactly-Once?
+Each event is processed exactly once, even with failures. Neither duplicates nor data loss occur.
+
+### How Flink Achieves It
+1. **Checkpointing**: Periodic snapshots of operator state and source offsets
+2. **Barrier Alignment**: Coordinates checkpoints across parallel operators
+3. **Two-Phase Commit**: Ensures atomic writes to external systems
+
+**Key Article:** [An Overview of End-to-End Exactly-Once Processing in Apache Flink](https://flink.apache.org/2018/02/28/an-overview-of-end-to-end-exactly-once-processing-in-apache-flink-with-apache-kafka-too/)
+
+### How Kafka Achieves It
+1. **Idempotent Producers**: Eliminates duplicate sends
+2. **Transactions**: Atomic writes across partitions
+3. **Consumer Offsets**: Tracked in transaction logs
+
+**Key Article:** [Exactly-Once Semantics is Possible: Here's How Apache Kafka Does it](https://www.confluent.io/blog/exactly-once-semantics-are-possible-heres-how-apache-kafka-does-it/)
+
+### Implementation Patterns
+
+#### Two-Phase Commit (2PC)
+1. **Pre-commit**: Sink writes data and prepares transaction
+2. **Commit**: Coordinator signals all participants to commit
+3. **Abort**: If any participant fails, all roll back
+
+#### Checkpoint-Based Recovery
+1. Periodic snapshots stored in durable storage (S3, HDFS)
+2. On failure, restore state from latest checkpoint
+3. Resume processing from recorded offset
+
+#### At-Least-Once with Idempotency
+1. Allow duplicates, track processed IDs
+2. Upsert logic handles duplicates idempotently
+3. Simpler but may process some events twice
+
+### Failure Handling
+- **Restart Strategy**: Configurable retries with backoff
+- **State Recovery**: Automatic restoration from checkpoints
+- **Exactly-Once Sinks**: TwoPhaseCommitSinkFunction interface
 
 ---
 
-## ✅ Data Quality & Validation
+## Data Quality & Validation
 
-- [Great Expectations — Official](https://greatexpectations.io/) — Open source data validation framework with profiling, expectations, and documentation
-- [Soda Data](https://www.soda.io/) — Data quality monitoring for pipelines; detects schema changes, nulls, freshness issues
-- [dbt Tests — Official Docs](https://docs.getdbt.com/docs/build/tests) — Built-in singular and generic tests for data transformation quality
-- [Data Quality Framework for Pipelines — Towards Data Science](https://towardsdatascience.com/data-quality-framework-data-pipelines-b3c2e8b1e0b5) — Principles for ensuring data quality at scale
-- [Apache Griffin — Apache ML Pipelines](https://griffin.apache.org/) — Open source data quality solution from Apache for accuracy, timeliness, uniqueness, validity checks
+### Data Quality Frameworks
+- [Great Expectations](https://greatexpectations.io/) - Python-based data validation
+- [dbt Tests](https://www.getdbt.com/docs/build/tests) - Built-in data testing
+- [Soda](https://www.soda.io/) - Data observability platform
+
+### Testing Patterns
+
+#### Schema Validation
+- Enforce expected schema on ingestion
+- Catch breaking changes early
+- Use Great Expectations or dbt-expectations
+
+#### Data Contract Testing
+- Define expectations for data quality
+- Fail pipeline on contract violations
+- Monitor trends over time
+
+#### dbt-expectations
+```yaml
+models:
+  - name: dim_customers
+    columns:
+      - name: customer_id
+        tests:
+          - not_null
+          - unique
+      - name: status
+        tests:
+          - accepted_values: [active, inactive, pending]
+```
+
+### Best Practices
+- Test at ingestion (Bronze layer)
+- Validate transformations (Silver layer)
+- Verify business logic (Gold layer)
+- Automate testing in CI/CD pipelines
 
 ---
 
-## 🎓 Learning & Interview Prep
+## Orchestration Tools
 
-- [Kafka Interview Questions (100+) — We Create Problems](https://www.wecreateproblems.com/interview-questions/kafka-interview-questions) — Exactly-once, Kafka Streams, connectors, security (SSL, SASL), monitoring
-- [Top 50 Kafka Interview Questions — HiPeople](https://www.hipeople.io/interview-questions/kafka-interview-questions) — Kafka-Flink integration, fault-tolerance, stream processing
-- [Understanding ETL: Data Pipelines for Modern Data Architectures — DOKUMEN.PUB](https://dokumen.pub/understanding-etl-data-pipelines-for-modern-data-architectures-early-release-9781098159252.html) — Source/destination checklist, CDC, staging, ingestion frequency (batch/micro-batch/streaming)
-- [Data Pipeline Architecture: ETL, ELT, Streaming — Calmops](https://calmops.com/software-engineering/data-pipeline-architecture-etl-elt-streaming/) — Modern pipeline design patterns for interviews
-- [The Stream Processing Showdown — Medium](https://medium.com/@balaji.rajan.ts/the-stream-processing-showdown-kafka-streams-vs-flink-vs-spark-99736ad2de76) — Design philosophy comparison for interview discussions
+### Apache Airflow
+- Most widely adopted orchestration tool
+- DAG-based workflow definition
+- Extensive operator ecosystem
+- Steeper learning curve, task-centric
+
+**Resources:**
+- [Airflow Documentation](https://airflow.apache.org/docs/)
+- [Astronomer Learn Airflow](https://www.astronomer.io/learn/)
+
+### Prefect
+- Python-native, modern interface
+- Dynamic workflows with flow_runs
+- Hybrid execution (cloud + local)
+- Better for task orchestration
+
+**Resources:**
+- [Prefect Documentation](https://docs.prefect.io/)
+- [Prefect Cloud](https://app.prefect.io/)
+
+### Dagster
+- Asset-centric approach (data assets, not tasks)
+- Strong CI/CD integration
+- Federated orchestration support
+- Better for data platform teams
+
+**Resources:**
+- [Dagster Documentation](https://docs.dagster.org/)
+- [Dagster vs Airflow](https://dagster.io/vs/dagster-vs-airflow)
+
+### Comparison
+
+| Feature | Airflow | Prefect | Dagster |
+|---------|---------|---------|---------|
+| Paradigm | Task-based | Flow-based | Asset-based |
+| Language | Python | Python | Python |
+| Deployment | Self-managed | Self-managed / Cloud | Self-managed / Cloud |
+| Learning Curve | Steeper | Moderate | Moderate |
+| Best For | Enterprise, many integrations | Cloud-native teams | Data platform teams |
 
 ---
 
-## 🐙 GitHub Repos with Pipeline Examples
+## Learning Resources & GitHub Repos
 
-- [confluentinc/examples](https://github.com/confluentinc/examples) — Official Confluent Kafka examples including end-to-end streaming ETL with ksqlDB
-- [jorgermduarte/real-time-data-architecture-kafka-flink-dw-k8s](https://github.com/jorgermduarte/real-time-data-architecture-kafka-flink-dw-k8s) — Kafka + Flink + K8s + Data Warehouse pipeline
-- [Aiven-Labs/data-pipeline-evolution-batch-streaming-apache-flink](https://github.com/Aiven-Labs/data-pipeline-evolution-batch-streaming-apache-flink) — Batch → Streaming migration tutorial in Flink
-- [abeltavares/real-time-data-pipeline](https://github.com/abeltavares/real-time-data-pipeline) — Kafka, Flink, Iceberg, Trino, MinIO, Superset stack
-- [raycad/stream-processing](https://github.com/raycad/stream-processing) — Flink and Spark streaming examples
-- [apache/flink-cdc](https://github.com/apache/flink-cdc) — CDC streaming data integration with Flink
-- [debezium/debezium](https://github.com/debezium/debezium) — CDC platform source code
-- [canertosuner/postgresql-change-data-capture-using-debezium](https://github.com/canertosuner/postgresql-change-data-capture-using-debezium)
-- [rbiedrawa/cdc-postgres](https://github.com/rbiedrawa/cdc-postgres) — Docker Compose CDC infrastructure
-- [amanlonare/CDC-MySQL-Debezium-PostgreSQL](https://github.com/AmanLonare/CDC-MySQL-Debezium-PostgreSQL)
-- [amanlonare/CDC-MySQL-Debezium](https://github.com/amanlonare/CDC-MySQL-Debezium)
-- [sezRR/poc-cdc-debezium-dotnet-postgres](https://github.com/sezRR/poc-cdc-debezium-dotnet-postgres) — .NET CDC consumer example
-- [Limookiplimo/Change-data-capture](https://github.com/Limookiplimo/Change-data-capture)
-- [melkhazen/Kafka-The-Definitive-Guide-2nd-Edition-pdf](https://github.com/melkhazen/Kafka-The-Definitive-Guide-2nd-Edition-pdf) — PDF of the Kafka Definitive Guide book
+### Curated Lists
+- [Awesome Data Engineering](https://github.com/awesomelistsio/awesome-data-engineering) - Comprehensive curated list
+- [awesome-data-engineering by igorbarinov](https://github.com/igorbarinov/awesome-data-engineering)
+- [Data Engineering Collection](https://github.com/exajobs/data-engineering-collection)
+- [Open Source Data Engineering](https://github.com/gunnarmorling/awesome-opensource-data-engineering)
+
+### Practice Projects
+- [20 GitHub Repos to Learn Data Engineering](https://medium.com/@reliabledataengineering/20-github-repos-to-learn-data-engineering-with-real-projects-f90ea6ed375e)
+- [10 GitHub Repositories to Master Data Engineering](https://www.kdnuggets.com/10-github-repositories-to-master-data-engineering)
+
+### Key Repositories
+- [apache/beam](https://github.com/apache/beam) - Beam SDK
+- [apache/spark](https://github.com/apache/spark) - Spark
+- [debezium/debezium](https://github.com/debezium/debezium) - CDC connectors
+- [apache/flink](https://github.com/apache/flink) - Flink
+
+---
+
+## Interview Study Guide
+
+### Key Concepts to Master
+1. **ETL vs ELT tradeoffs** - When to use each pattern
+2. **CDC implementation** - Log-based vs trigger-based vs polling
+3. **Stream processing semantics** - At-least-once vs exactly-once vs at-most-once
+4. **Checkpointing internals** - How state recovery works
+5. **Two-phase commit** - How end-to-end exactly-once is achieved
+6. **Windowing** - Tumbling, sliding, session windows
+7. **Late data handling** - Watermarks, triggers
+8. **Schema evolution** - Backward/forward compatibility
+
+### Common Interview Questions
+- How would you design a real-time pipeline to process 1M events/second?
+- Explain the difference between Flink and Spark streaming
+- How do you ensure exactly-once processing in a Kafka-based pipeline?
+- What are the tradeoffs between Lambda and Kappa architectures?
+- How would you handle late-arriving data in a streaming application?
+- Describe how you would implement CDC from a production database
+- What is the two-phase commit protocol and when would you use it?
+- How do you monitor data quality in a streaming pipeline?
+
+---
+
+## References Folder
+
+See the `/references` folder for downloaded artifacts including:
+- Flink architecture documentation
+- Exactly-once processing guide
+- Debezium CDC documentation
+- dbt tutorial materials

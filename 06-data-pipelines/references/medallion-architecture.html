@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Medallion Lakehouse Architecture - Azure Databricks</title>
+<meta charset="UTF-8">
+</head>
+<body>
+<h1>What is the Medallion Lakehouse Architecture?</h1>
+<p>Source: <a href="https://learn.microsoft.com/en-us/azure/databricks/lakehouse/medallion">https://learn.microsoft.com/en-us/azure/databricks/lakehouse/medallion</a></p>
+<p>Provider: Azure Databricks | Updated: May 2026</p>
+
+<h2>Overview</h2>
+<p>The medallion architecture describes a series of data layers that denote the quality of data stored in the lakehouse. It guarantees atomicity, consistency, isolation, and durability (ACID) as data passes through multiple layers.</p>
+
+<h2>Three Layers</h2>
+
+<h3>Bronze Layer (Raw)</h3>
+<ul>
+<li>Contains raw, unvalidated data</li>
+<li>Maintains original format of source data</li>
+<li>Appended incrementally, grows over time</li>
+<li>Serves as single source of truth</li>
+<li>Enables reprocessing and auditing</li>
+<li>Minimal validation - store fields as string/VARIANT to protect against schema changes</li>
+</ul>
+
+<h3>Silver Layer (Validated)</h3>
+<ul>
+<li>Data cleanup and validation performed here</li>
+<li>Schema enforcement and type casting</li>
+<li>Handling null/missing values</li>
+<li>Data deduplication</li>
+<li>Resolution of out-of-order and late-arriving data</li>
+<li>Start data modeling (VARIANT, JSON, structs, flattening)</li>
+</ul>
+
+<h3>Gold Layer (Enriched)</h3>
+<ul>
+<li>Highly refined views driving analytics, ML, applications</li>
+<li>Often highly aggregated and filtered</li>
+<li>Semantically meaningful datasets mapping to business functions</li>
+<li>Aligned with business logic and requirements</li>
+<li>Dimensional modeling with relationships and measures</li>
+<li>Optimized for query and dashboard performance</li>
+</ul>
+
+<h2>Key Characteristics</h2>
+<ul>
+<li>Progressive improvement of data quality through each layer</li>
+<li>Best practice but not required</li>
+<li>Enables ACID compliance as data flows through layers</li>
+<li>Multi-hop architecture alternative names</li>
+</ul>
+
+<h2>Ingestion Patterns</h2>
+<table>
+<tr><th>Frequency</th><th>Cost</th><th>Latency</th></tr>
+<tr><td>Continuous incremental</td><td>Higher</td><td>Lower</td></tr>
+<tr><td>Triggered incremental</td><td>Lower</td><td>Higher</td></tr>
+<tr><td>Batch with manual incremental</td><td>Lowest</td><td>Highest</td></tr>
+</table>
+</body>
+</html>

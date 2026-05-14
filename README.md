@@ -25,6 +25,73 @@
 | P3 | [LWComp: Data Table](./practice/lwcomp-data-table/README.md) | Lightning Web Components, SLDS |
 | P4 | [Next.js: SF Migration UI](./practice/nextjs-sf-migration/README.md) | Next.js, TypeScript, API integration |
 
+### Caleb-Focused Practice
+
+Use this section to sharpen the exact themes Caleb called out for the behavioral interview.
+
+#### 1. Salesforce / CRM Migration Stories
+- Revisit [Salesforce Platform](./04-salesforce/README.md) with emphasis on:
+  - integration patterns
+  - data modeling decisions
+  - Flow/Apex/LWC modernization
+  - migration tradeoffs between legacy CRM flows and new platform workflows
+- Practice 3 STAR stories:
+  - **Migration scope**: what system moved, why, and what success looked like
+  - **Technical execution**: data mapping, API/integration choices, rollout plan, validation
+  - **Outcome**: adoption, reliability, data quality, or business impact
+- Drill questions:
+  - "Tell me about a CRM migration you worked on."
+  - "How did you handle schema mismatches or dirty data?"
+  - "What tradeoffs did you make between speed and safety during migration?"
+- Best hands-on refresher:
+  - [Next.js: SF Migration UI](./practice/nextjs-sf-migration/README.md)
+
+#### 2. AI Tooling for Software Engineering
+- Revisit [AI Coding Assistants](./07-ai-tools/README.md) and prepare examples where AI helped you:
+  - accelerate implementation
+  - debug faster
+  - review code or refactor safely
+  - improve documentation or onboarding
+- Practice 2-3 concrete stories that show judgment, not just tool usage:
+  - what the task was
+  - which tool you used
+  - what you still verified manually
+  - how you handled incorrect or incomplete output
+- Drill questions:
+  - "How have you used AI tools in your engineering workflow?"
+  - "What are the risks of AI-assisted coding and how do you mitigate them?"
+  - "Where do AI tools help most, and where do you avoid relying on them?"
+- Suggested framing:
+  - speed + quality improvements
+  - human review remains mandatory
+  - AI is strongest for iteration, summarization, scaffolding, and debugging support
+
+#### 3. Collaboration with Data Engineering Teams
+- Revisit [Real-time Data Pipelines](./06-data-pipelines/README.md) and [Distributed Event Streaming](./03-kafka/README.md) with focus on cross-team collaboration:
+  - shared event contracts
+  - CDC or ingestion boundaries
+  - ownership of schemas, SLAs, and downstream consumers
+  - incident response when data quality or pipeline reliability breaks
+- Practice 2 STAR stories:
+  - **Delivery story**: shipping a feature with data engineers, analysts, or platform teams
+  - **Alignment story**: resolving ambiguity around ownership, schema, latency, or correctness
+- Drill questions:
+  - "Tell me about a time you partnered with data engineering."
+  - "How did you coordinate application changes with downstream pipelines?"
+  - "How did you handle conflicting priorities across teams?"
+- Best technical refreshers:
+  - [Distributed Event Streaming (Kafka)](./03-kafka/README.md)
+  - [Real-time Data Pipelines](./06-data-pipelines/README.md)
+
+#### 4. 30-Minute Behavioral Practice Loop
+- **10 min**: Give one CRM migration story out loud
+- **10 min**: Give one AI tooling story with concrete engineering outcomes
+- **10 min**: Give one data-team collaboration story with tension/tradeoff resolution
+- After each answer, tighten it to:
+  - context in 2-3 sentences
+  - your actions in 3-5 bullets
+  - measurable outcome in 1-2 sentences
+
 ---
 
 ## 🎯 Quick Start

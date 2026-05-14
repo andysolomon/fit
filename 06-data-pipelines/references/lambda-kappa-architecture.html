@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Lambda vs Kappa Architecture</title>
+<meta charset="UTF-8">
+</head>
+<body>
+<h1>Lambda vs. Kappa Architecture: A Guide to Choosing the Right Data Processing Architecture</h1>
+<p>Source: <a href="https://nexocode.com/blog/posts/lambda-vs-kappa-architecture/">https://nexocode.com/blog/posts/lambda-vs-kappa-architecture/</a></p>
+
+<h2>Lambda Architecture</h2>
+<p>Data processing architecture using two separate systems to handle different workloads:</p>
+
+<h3>Four Layers:</h3>
+<ol>
+<li><strong>Data Ingestion Layer:</strong> Collects raw data from various sources, feeds both batch and speed layers simultaneously</li>
+<li><strong>Batch Layer:</strong> Processes historical data in large batches using Hadoop/Spark, stores results in centralized data store</li>
+<li><strong>Speed Layer:</strong> Processes real-time data using stream processing frameworks (Flink, Storm, Kinesis), stores results in distributed store</li>
+<li><strong>Serving Layer:</strong> Merges results from batch and speed layers, serves query results to users</li>
+</ol>
+
+<h3>Pros:</h3>
+<ul>
+<li>Scalable for large volumes of data</li>
+<li>Fault-tolerant with multiple layers</li>
+<li>Handles both batch and streaming workloads</li>
+</ul>
+
+<h3>Cons:</h3>
+<ul>
+<li>Complex setup and maintenance</li>
+<li>Duplicated processing logic for batch and stream</li>
+<li>May produce different results from batch vs stream engines</li>
+</ul>
+
+<h2>Kappa Architecture</h2>
+<p>Simplified architecture using a single stream processing system for all data, treating everything as streams.</p>
+
+<h3>Stream Processing Layer Components:</h3>
+<ul>
+<li><strong>Ingestion Component:</strong> Collects data in real-time, stores in message queue or NoSQL database</li>
+<li><strong>Processing Component:</strong> Processes data using stream engine (Flink, Storm, Kafka), provides fast query access</li>
+</ul>
+
+<h3>Pros:</h3>
+<ul>
+<li>Simpler pipeline with single processing system</li>
+<li>No duplicated codebases</li>
+<li>Easier migrations and reorganizations</li>
+<li>Supports tiered storage for cost optimization</li>
+</ul>
+
+<h3>Cons:</h3>
+<ul>
+<li>Requires stream processing expertise</li>
+<li>Storing big data in event streaming platform can be costly</li>
+</ul>
+
+<h2>Comparison Summary</h2>
+<table>
+<tr><th>Aspect</th><th>Lambda</th><th>Kappa</th></tr>
+<tr><td>Processing Systems</td><td>Batch + Stream (separate)</td><td>Single stream processing</td></tr>
+<tr><td>Complexity</td><td>More complex</td><td>Simpler</td></tr>
+<tr><td>Code Maintenance</td><td>Duplicated logic</td><td>Single codebase</td></tr>
+<tr><td>Data Storage</td><td>Separate long-term storage</td><td>Stream processing handles all</td></tr>
+<tr><td>Learning Curve</td><td>Two frameworks to maintain</td><td>Single framework</td></tr>
+</table>
+
+<h2>When to Use Each</h2>
+<ul>
+<li><strong>Lambda:</strong> Mixed batch/stream requirements, real-time analytics + batch processing, data lakes, IoT systems</li>
+<li><strong>Kappa:</strong> Continuous data pipelines, real-time processing, when streaming can handle all use cases, IoT systems</li>
+</ul>
+</body>
+</html>

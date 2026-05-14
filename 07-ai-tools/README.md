@@ -5,177 +5,203 @@ description: "Deep research on Claude Code, Cursor, Copilot, and AI-assisted dev
 
 # AI Coding Assistants Mastery
 
-A comprehensive reference for AI coding assistants — covering Claude Code, Cursor, GitHub Copilot, V0/Bolt, prompt engineering, code review, debugging, refactoring, and development workflow best practices.
+A comprehensive research compilation for job interview preparation covering the major AI coding assistants, prompt engineering, and AI-assisted development workflows.
+
+---
+
+## Table of Contents
+
+- [Claude Code (Anthropic)](#claude-code-anthropic)
+- [Cursor (AI-First Code Editor)](#cursor-ai-first-code-editor)
+- [GitHub Copilot (Microsoft)](#github-copilot-microsoft)
+- [Vercel v0 & Bolt](#vercel-v0--bolt)
+- [Prompt Engineering for Developers](#prompt-engineering-for-developers)
+- [AI for Code Review](#ai-for-code-review)
+- [AI-Assisted Debugging](#ai-assisted-debugging)
+- [AI-Guided Refactoring](#ai-guided-refactoring)
+- [Best Practices for AI in Development](#best-practices-for-ai-in-development)
+- [Comparisons & Reviews](#comparisons--reviews)
+- [GitHub Showcases & Example Repos](#github-showcases--example-repos)
+- [Downloadable PDFs & Reports](#downloadable-pdfs--reports)
 
 ---
 
 ## Claude Code (Anthropic)
 
-- [Official Documentation / Overview](https://code.claude.com/docs/en/overview)
-- [Product Page](https://www.anthropic.com/product/claude-code)
-- [GitHub Repository](https://github.com/anthropics/claude-code)
-- [NPM Package](https://www.npmjs.com/package/@anthropic-ai/claude-code)
-- [Platform / API Docs](https://platform.claude.com/docs/en/home)
-- [Getting Started with Claude](https://platform.claude.com/docs/en/get-started)
-- [Complete Guide — Hooks, MCP, Skills](https://blakecrosley.com/guides/claude-code)
-- [Ultimate Guide to Claude Code CLI Docs](https://skywork.ai/skypage/en/ultimate-guide-anthropic-cli-docs/2044612232668205056)
-- [Claude Code System Prompts (Piebald-AI)](https://github.com/Piebald-AI/claude-code-system-prompts)
+### Official Resources
+- [Claude Code Overview - Official Docs](https://code.claude.com/docs/en/overview)
+- [Claude Code on GitHub](https://github.com/anthropics/claude-code)
+- [Claude Code Product Page](https://www.anthropic.com/product/claude-code)
+- [Code Review - Claude Code Docs](https://code.claude.com/docs/en/code-review)
+- [NPM Package (@anthropic-ai/claude-code)](https://www.npmjs.com/package/@anthropic-ai/claude-code)
+
+### Tutorials & Guides
+- [Claude Code CLI: The Complete Guide — Hooks, MCP, Skills](https://blakecrosley.com/guides/claude-code)
+- [Claude Code Workflow Examples: Plugins, Memory, Hooks](https://www.openaitoolshub.org/en/blog/claude-code-workflow-examples)
 
 ---
 
 ## Cursor (AI-First Code Editor)
 
-- [Official Website](https://cursor.com/)
-- [Quickstart Documentation](https://cursor.com/docs/get-started/quickstart)
-- [Official Tutorials / Learn](https://cursor.com/en-US/learn)
-- [Cursor v3 Blog Post](https://cursor.com/blog/cursor-3)
-- [DataCamp: Cursor AI — 10 Practical Examples](https://www.datacamp.com/tutorial/cursor-ai-code-editor)
-- [Codecademy: How to Use Cursor AI](https://www.codecademy.com/article/how-to-use-cursor-ai-a-complete-guide-with-practical-examples)
-- [TechTarget: Get Started with Cursor AI (Step-by-Step)](https://www.techtarget.com/searchenterpriseai/tutorial/Get-started-with-Cursor-AI-A-step-by-step-tutorial)
-- [Cursor 101: Getting Started Guide](https://cursor101.com/article/getting-started)
-- [igmGuru: Cursor AI Features & Use Cases](https://www.igmguru.com/blog/cursor-ai-code-editor)
+### Official Resources
+- [Cursor Official Documentation](https://cursor.com/docs)
+- [Cursor Learn (Official Tutorials)](https://cursor.com/en-US/learn)
+- [Cursor Official Website](https://cursor.com/)
+
+### Tutorials & Guides
+- [Cursor AI: A Guide With 10 Practical Examples | DataCamp](https://www.datacamp.com/tutorial/cursor-ai-code-editor)
+- [How To Use Cursor AI: A Complete Guide | Codecademy](https://www.codecademy.com/article/how-to-use-cursor-ai-a-complete-guide-with-practical-examples)
 
 ---
 
 ## GitHub Copilot (Microsoft)
 
-- [Official Documentation](https://docs.github.com/en/copilot)
-- [Getting Started Tutorials](https://github.com/features/copilot/tutorials)
-- [Copilot Features Overview](https://docs.github.com/en/copilot/get-started/features)
-- [Quickstart Guide](https://docs.github.com/en/copilot/get-started/quickstart)
-- [Best Practices](https://docs.github.com/en/copilot/get-started/best-practices)
-- [Tutorials](https://docs.github.com/en/copilot/tutorials)
-- [VS Code: Get Started with Copilot](https://code.visualstudio.com/docs/copilot/getting-started)
-- [VS Code: Copilot Overview](https://code.visualstudio.com/docs/copilot/overview)
-- [Copilot CLI for Beginners (GitHub Repo)](https://github.com/github/copilot-cli-for-beginners)
-- [GitHub Skills: Getting Started with Copilot](https://github.com/skills/getting-started-with-github-copilot)
-- [Copilot Code Review Documentation](https://docs.github.com/en/copilot/concepts/agents/code-review)
-- [Using Copilot Code Review](https://docs.github.com/copilot/using-github-copilot/code-review/using-copilot-code-review)
-- [Unlocking Copilot Code Review with Instructions Files](https://github.blog/ai-and-ml/github-copilot/unlocking-the-full-power-of-copilot-code-review-master-your-instructions-files/)
+### Official Resources
+- [GitHub Copilot Documentation](https://docs.github.com/en/copilot)
+- [GitHub Copilot Features](https://docs.github.com/en/copilot/get-started/features)
+- [Copilot Docs on GitHub](https://github.com/github/copilot-docs)
+- [Copilot Code Review](https://docs.github.com/en/copilot/using-github-copilot/code-review/using-copilot-code-review)
+- [About Copilot Code Review](https://docs.github.com/en/copilot/concepts/agents/code-review)
+- [Responsible Use of Copilot Code Review](https://docs.github.com/en/copilot/responsible-use/code-review)
+- [GitHub Copilot Get Started / Best Practices](https://docs.github.com/en/copilot/get-started/best-practices)
+- [GitHub Copilot Tutorials](https://github.com/features/copilot/tutorials)
+
+### Tutorials & Guides
+- [A Developer's Guide to Writing, Debugging, Reviewing & Shipping Code Faster with Copilot](https://github.blog/ai-and-ml/github-copilot/a-developers-guide-to-writing-debugging-reviewing-and-shipping-code-faster-with-github-copilot/)
+- [Enhancing Code Quality at Scale with AI-Powered Code Reviews (Microsoft Engineering Blog)](https://devblogs.microsoft.com/engineering-at-microsoft/enhancing-code-quality-at-scale-with-ai-powered-code-reviews/)
 
 ---
 
-## V0 & Bolt (Vercel AI UI Generators)
+## Vercel v0 & Bolt
 
-### v0 by Vercel
-- [Official Documentation](https://v0.app/docs)
-- [v0 App Home](https://v0.app/)
-- [Vercel Academy: UI with v0](https://vercel.com/academy/ai-sdk/ui-with-v0)
-- [Codecademy: Build an App with v0](https://www.codecademy.com/article/v0-by-vercel-build-an-app-in-10-minutes)
-- [NxCode: v0 Complete Guide 2026](https://www.nxcode.io/resources/news/v0-by-vercel-complete-guide-2026)
-- [Refine.dev: What Is Vercel v0?](https://refine.dev/blog/vercel-v0/)
-- [MindStudio: v0 vs Bolt Comparison](https://www.mindstudio.ai/blog/vercel-v0-vs-bolt)
+### Vercel v0 (UI Component Generator)
+- [v0 by Vercel Official](https://v0.app/)
+- [v0 by Vercel - Complete Guide 2026 | NxCode](https://www.nxcode.io/resources/news/v0-by-vercel-complete-guide-2026)
+- [Vercel v0: AI-Powered UI Generation Explained | MindStudio](https://www.mindstudio.ai/blog/what-is-vercel-v0)
+- [UI with v0 | Vercel Academy](https://vercel.com/academy/ai-sdk/ui-with-v0)
+- [v0 by Vercel Guide | Vife.ai](https://vife.ai/blog/v0-by-vercel-complete-guide-ai-ui-generation)
 
-### Bolt.new
-- [Codecademy: Build an App with Bolt.new](https://www.codecademy.com/article/build-an-app-with-bolt-new)
-- [MindStudio: v0 vs Bolt — Generating UIs vs Building Full Apps](https://www.mindstudio.ai/blog/vercel-v0-vs-bolt)
+### Bolt (Full-Stack AI App Builder)
+- [Bolt.new Official](https://bolt.new/)
+- [Bolt.new GitHub Repository](https://github.com/stackblitz/bolt.new)
+- [Build a Full-Stack App with Bolt.new | Codecademy](https://www.codecademy.com/article/build-an-app-with-bolt-new)
+- [Bolt AI: Build Full-Stack Web Apps | Seaflux](https://www.seaflux.tech/blogs/bolt-new-ai-full-stack-apps/)
+- [What Is Bolt? The AI App Builder Explained | MindStudio](https://www.mindstudio.ai/blog/what-is-bolt)
+
+### v0 vs Bolt Comparison
+- [Vercel v0 vs Bolt: Generating UIs vs Building Full Apps | MindStudio](https://www.mindstudio.ai/blog/vercel-v0-vs-bolt)
 
 ---
 
 ## Prompt Engineering for Developers
 
-### Core Guides
-- [Prompt Engineering Guide (promptingguide.ai)](https://www.promptingguide.ai/)
-- [OpenAI: Prompt Engineering Documentation](https://developers.openai.com/api/docs/guides/prompt-engineering)
-- [OpenAI: Best Practices for Prompt Engineering](https://help.openai.com/en/articles/6654000-best-practices-for-prompt-engineering-with-the-openai-api)
-- [Google Cloud: Prompt Engineering Guide](https://cloud.google.com/discover/what-is-prompt-engineering)
-- [DAIR-AI Prompt Engineering Guide (GitHub)](https://github.com/dair-ai/Prompt-Engineering-Guide)
+### Official Documentation
+- [Prompt Engineering | OpenAI API](https://developers.openai.com/api/docs/guides/prompt-engineering)
 
-### Articles & Tutorials
-- [Medium: The Ultimate Guide to AI Prompt Engineering for Developers (2025)](https://medium.com/@aleksandardobrohotov/the-ultimate-guide-to-ai-prompt-engineering-for-developers-2025-52d514689960)
-- [Lakera: The Ultimate Guide to Prompt Engineering 2026](https://www.lakera.ai/blog/prompt-engineering-guide)
-- [AakashG: Prompt Engineering in 2025 — Latest Best Practices](https://www.news.aakashg.com/p/prompt-engineering)
-- [CodeSignal: Prompt Engineering Best Practices 2025](https://codesignal.com/blog/prompt-engineering-best-practices-2025/)
-- [DataUnboxed: Complete Prompt Engineering Guide — 15 Techniques for 2025](https://www.dataunboxed.io/blog/the-complete-guide-to-prompt-engineering-15-essential-techniques-for-2025)
+### Guides & Best Practices
+- [The Ultimate Guide to AI Prompt Engineering for Developers (2025) | Medium](https://medium.com/@aleksandardobrohotov/the-ultimate-guide-to-ai-prompt-engineering-for-developers-2025-52d514689960)
+- [Prompt Engineering Best Practices 2025 | CodeSignal](https://codesignal.com/blog/prompt-engineering-best-practices-2025/)
+- [Prompt Engineering in 2025: The Latest Best Practices](https://www.news.aakashg.com/p/prompt-engineering)
+- [The Ultimate Guide to Prompt Engineering 2026 | Lakera](https://www.lakera.ai/blog/prompt-engineering-guide)
+
+### GitHub Prompt Collections
+- [awesome-claude-prompts (langgptai)](https://github.com/langgptai/awesome-claude-prompts)
+- [system-prompts-and-models-of-ai-tools (x1xhlol)](https://github.com/x1xhlol/system-prompts-and-models-of-ai-tools)
+- [Universal coding agent skill browser (skill-deck)](https://github.com/OthmanAdi/skill-deck)
 
 ---
 
 ## AI for Code Review
 
-- [GitHub Docs: About Copilot Code Review](https://docs.github.com/en/copilot/concepts/agents/code-review)
-- [GitHub Docs: Using Copilot Code Review](https://docs.github.com/copilot/using-github-copilot/code-review/using-copilot-code-review)
-- [DEV Community: Copilot Code Review Complete Guide 2026](https://dev.to/rahulxsingh/github-copilot-code-review-complete-guide-2026-255h)
-- [DEV Community: Mastering Code Reviews with GitHub Copilot](https://dev.to/pwd9000/mastering-code-reviews-with-github-copilot-the-definitive-guide-3nfp)
-- [DEV Community: Teaching Copilot Code Review to Think Like a Maintainer](https://dev.to/techgirl1908/how-i-taught-github-copilot-code-review-to-think-like-a-maintainer-3l2c)
-- [Augment Code: GitHub AI Code Review — 8 Copilot PR Automation Features](https://www.augmentcode.com/tools/github-copilot-ai-code-review)
-- [Digital Applied: AI Code Review Automation Guide 2025](https://www.digitalapplied.com/blog/ai-code-review-automation-guide-2025)
-- [Graphite: AI-Powered Debugging Tools](https://graphite.com/guides/ai-powered-debugging-tools)
+### Tools & Platforms
+- [The 6 Best AI Code Review Tools for Pull Requests in 2025 | DEV Community](https://dev.to/heraldofsolace/the-6-best-ai-code-review-tools-for-pull-requests-in-2025-4n43)
+- [Best AI Pull Request Reviewers in 2025 | Graphite](https://graphite.com/guides/best-ai-pull-request-reviewers-2025)
+- [Greptile - AI Code Review](https://www.greptile.com/)
+
+### Articles & Engineering Posts
+- [Enhancing Code Quality at Scale with AI-Powered Code Reviews | Microsoft Engineering](https://devblogs.microsoft.com/engineering-at-microsoft/enhancing-code-quality-at-scale-with-ai-powered-code-reviews/)
 
 ---
 
 ## AI-Assisted Debugging
 
-- [LogRocket: AI-First Debugging — Tools & Techniques](https://blog.logrocket.com/ai-debugging/)
-- [LockedInAI: Generative AI in Debugging — Best Practices 2025](https://www.lockedinai.com/blog/generative-ai-in-debugging-best-practices-2025)
-- [Checkmarx: Top 12 AI Developer Tools 2026](https://checkmarx.com/learn/ai-security/top-12-ai-developer-tools-in-2026-for-security-coding-and-quality/)
-- [SparkCo: Essential Debugging Best Practices for 2025](https://sparkco.ai/blog/essential-debugging-best-practices-for-2025)
-- [AmQuest: AI Debugging Tools 2025](https://amquesteducation.com/blog/ai-debugging-tools/)
-- [Debugg.ai: Best AI-Powered Debugging Tools 2024](https://debugg.ai/resources/best-ai-powered-debugging-tools-2024)
-- [Codiste: 8 Ways of Debugging AI Software Systems 2025](https://www.codiste.com/ways-of-debugging-ai-software-systems)
+### Resources
+- [AI Debugging Tools: Smarter Error Detection & Code Optimization in 2025](https://amquesteducation.com/blog/ai-debugging-tools/)
+- [Generative AI in Debugging: Best Practices 2025](https://www.lockedinai.com/blog/generative-ai-in-debugging-best-practices-2025)
+- [Top 12 AI Developer Tools in 2026 | Checkmarx](https://checkmarx.com/learn/ai-security/top-12-ai-developer-tools-in-2026-for-security-coding-and-quality/)
 
 ---
 
 ## AI-Guided Refactoring
 
-- [IBM: What Is AI Code Refactoring?](https://www.ibm.com/think/topics/ai-code-refactoring)
-- [Augment Code: AI Code Refactoring — Tools, Tactics & Best Practices](https://www.augmentcode.com/tools/ai-code-refactoring-tools-tactics-and-best-practices)
-- [GetDX: Enterprise AI Code Refactoring in 2025](https://getdx.com/blog/enterprise-ai-refactoring-best-practices/)
-- [CodeGPT: AI Code Refactoring](https://www.codegpt.co/ai-refactor)
-- [Refact.ai: AI Coding Agent for Software Development](https://refact.ai/)
-- [Second Talent: 5 AI Tools for Code Refactoring 2026](https://www.secondtalent.com/resources/ai-tools-for-code-refactoring-and-optimization/)
+### Resources
+- [AI Code Refactoring: Tools, Tactics & Best Practices | Augment Code](https://www.augmentcode.com/tools/ai-code-refactoring-tools-tactics-and-best-practices)
+- [AI Code Refactoring: Strategic Approaches to Enterprise Software Modernization in 2025](https://getdx.com/blog/enterprise-ai-refactoring-best-practices/)
+- [5 AI Tools for Code Refactoring and Optimization [2026] | Second Talent](https://www.secondtalent.com/resources/ai-tools-for-code-refactoring-and-optimization/)
+- [7 Code Refactoring Tools Tried & Compared | Qodo](https://www.qodo.ai/blog/technical-debt-to-code-integrity-code-refactoring-tools-for-enterprises/)
+
+---
+
+## Best Practices for AI in Development
+
+### General Best Practices
+- [Five Best Practices for Using AI Coding Assistants | Google Cloud Blog](https://cloud.google.com/blog/topics/developers-practitioners/five-best-practices-for-using-ai-coding-assistants)
+- [AI Code Generation: Best Practices for Enterprise Adoption in 2025](https://getdx.com/blog/ai-code-enterprise-adoption/)
+- [Best Practices for AI-Assisted Coding | Axur Engineering](https://engineering.axur.com/2025/05/09/best-practices-for-ai-assisted-coding.html)
+- [12 Best Practices to Use AI in Coding in 2025](https://www.questera.ai/blogs/12-best-practices-to-use-ai-in-coding-in-2025)
+- [The Best AI Coding Assistants: A Full Comparison of 17 Tools | Axify](https://axify.io/blog/the-best-ai-coding-assistants-a-full-comparison-of-17-tools)
 
 ---
 
 ## Comparisons & Reviews
 
-- [Artificial Analysis: Coding Agents Comparison](https://artificialanalysis.ai/agents/coding)
-- [Scrimba: Best AI Coding Assistants 2026](https://scrimba.com/articles/best-ai-coding-assistants-2026/)
-- [NxCode: AI Coding Tools Comparison 2025](https://www.nxcode.io/tools/ai-coding-tools-comparison)
-- [NxCode: Cursor vs Claude Code vs Copilot 2026](https://www.nxcode.io/resources/news/cursor-vs-claude-code-vs-github-copilot-2026-ultimate-comparison)
-- [DEV Community: Claude Code vs Cursor vs Copilot — 30-Day Honest Comparison](https://dev.to/dextralabs/claude-code-vs-cursor-vs-github-copilot-honest-comparison-after-30-days-1030)
-- [DEV Community: Best AI Coding Assistants 2025 — Claude vs Copilot vs Cursor](https://dev.to/_d7eb1c1703182e3ce1782/best-ai-coding-assistants-2025-claude-vs-copilot-vs-cursor-honest-comparison-4oh8)
-- [MindStudio: Best AI Code Editors 2026](https://www.mindstudio.ai/blog/best-ai-code-editors)
-- [CosmicJS: Claude Code vs Copilot vs Cursor 2026](https://www.cosmicjs.com/blog/claude-code-vs-github-copilot-vs-cursor-which-ai-coding-agent-should-you-use-2026)
-- [SitePoint: Claude Code vs Cursor vs Copilot — The 2026 Developer Comparison](https://www.sitepoint.com/claude-code-vs-cursor-vs-copilot-the-2026-developer-comparison/)
-- [Medium: Cursor vs Claude Code vs Copilot — Honest Comparison](https://medium.com/@Tensorboy/cursor-vs-claude-code-vs-copilot-the-only-comparison-thats-actually-honest-15b86e899a9d)
-- [Axify: The Best AI Coding Assistants — Full Comparison of 17 Tools](https://axify.io/blog/the-best-ai-coding-assistants-a-full-comparison-of-17-tools)
-- [Reddit: Which Coding AI Tool Are You Actually Using in 2026?](https://www.reddit.com/r/AI_Agents/comments/1slczzz/which_coding_ai_tool_are_you_actually_using_in/)
-- [Vladimir Siedykh: AI Coding Assistant Comparison 2025](https://vladimirsiedykh.com/blog/ai-coding-assistant-comparison-claude-code-github-copilot-cursor-feature-analysis-2025)
+### Major Comparisons
+- [Cursor vs Claude Code vs GitHub Copilot 2026: The Ultimate Comparison | NxCode](https://www.nxcode.io/resources/news/cursor-vs-claude-code-vs-github-copilot-2026-ultimate-comparison)
+- [Claude Code vs Cursor vs GitHub Copilot: Honest Comparison After 30 Days | DEV Community](https://dev.to/dextralabs/claude-code-vs-cursor-vs-github-copilot-honest-comparison-after-30-days-1030)
+- [Claude Code vs Cursor vs Copilot: The 2026 Developer Comparison | SitePoint](https://www.sitepoint.com/claude-code-vs-cursor-vs-copilot-the-2026-developer-comparison/)
+- [Best AI Coding Assistants 2026: Cursor vs Copilot vs Claude Code | Scrimba](https://scrimba.com/articles/best-ai-coding-assistants-2026/)
+- [Best AI Code Editors in 2026 | MindStudio](https://www.mindstudio.ai/blog/best-ai-code-editors)
+
+### Comprehensive Comparisons
+- [Coding Agents Comparison: Cursor, Claude Code, GitHub Copilot, and more | Artificial Analysis](https://artificial-analysis.ai/agents/coding)
+- [Which coding AI tool are you actually using in 2026? | Reddit](https://www.reddit.com/r/AI_Agents/comments/1slczzz/which_coding_ai_tool_are_you_actually_using_in/)
 
 ---
 
-## Best Practices for AI in Development Workflows
+## GitHub Showcases & Example Repos
 
-- [Google Cloud: Five Best Practices for Using AI Coding Assistants](https://cloud.google.com/blog/topics/developers-practitioners/five-best-practices-for-using-ai-coding-assistants)
-- [GetDX: AI Code Generation — Best Practices for Enterprise Adoption 2025](https://getdx.com/blog/ai-code-enterprise-adoption/)
-- [Axur Engineering: Best Practices for AI-Assisted Coding](https://engineering.axur.com/2025/05/09/best-practices-for-ai-assisted-coding.html)
-- [Questera: 12 Best Practices to Use AI in Coding 2025](https://www.questera.ai/blogs/12-best-practices-to-use-ai-in-coding-in-2025)
-- [DEV Community: AI Coding Best Practices 2025](https://dev.to/ranndy360/ai-coding-best-practices-in-2025-4eel)
-- [OpenArc: The Essential Guide to AI Coding — What Actually Works 2025](https://www.openarc.net/the-essential-guide-to-ai-coding-what-actually-works-in-2025/)
-- [Addy Osmani: My LLM Coding Workflow Going Into 2026](https://addyosmani.com/blog/ai-coding-workflow/)
-- [Transcenda: AI-Assisted Coding — Tools, Tips & Best Practices](https://www.transcenda.com/insights/ai-assisted-coding-tools-tips-and-best-practices)
-- [Graphite: Best Practices for Using AI Coding Assistants](https://graphite.com/guides/best-practices-ai-coding-assistants)
-- [Graphite: Programming with AI Workflows — Claude, Copilot, Cursor](https://graphite.com/guides/programming-with-ai-workflows-claude-copilot-cursor)
-- [DeployHQ: CLAUDE.md, AGENTS.md & Copilot Instructions — Configure Every AI Coding Assistant](https://www.deployhq.com/blog/ai-coding-config-files-guide)
+### Prompt/Skill Collections
+- [awesome-claude-prompts](https://github.com/langgptai/awesome-claude-prompts) — Curated Claude prompts
+- [system-prompts-and-models-of-ai-tools](https://github.com/x1xhlol/system-prompts-and-models-of-ai-tools) — System prompts for 30+ AI coding tools
+- [skill-deck](https://github.com/OthmanAdi/skill-deck) — Universal coding agent skill browser (Claude Code, Cursor, Copilot, Codex, Windsurf, etc.)
+- [agent-style](https://github.com/yzhao062/agent-style) — Instruction files (CLAUDE.md, .cursorrules), 679 instruction files, 25K+ rules
 
----
+### Spec-Driven Development
+- [github/spec-kit](https://github.com/github/spec-kit) — Toolkit for Spec-Driven Development with AI agent integration (Copilot, Gemini, Codex)
 
-## Free Learning Resources & PDFs
-
-- [DAIR-AI Prompt Engineering Guide (GitHub — includes PDF lecture)](https://github.com/dair-ai/Prompt-Engineering-Guide)
-- [Prompt Engineering Guide — promptingguide.ai](https://www.promptingguide.ai/)
-- [Google Cloud: Prompt Engineering Guide](https://cloud.google.com/discover/what-is-prompt-engineering)
-- [Innopreneur: Prompt Engineering PDF (Lee Boonstra)](https://www.innopreneur.io/wp-content/uploads/2025/04/22365_3_Prompt-Engineering_v7-1.pdf)
-- [GitHub Skills: Getting Started with GitHub Copilot](https://github.com/skills/getting-started-with-github-copilot)
-- [GitHub: Copilot CLI for Beginners](https://github.com/github/copilot-cli-for-beginners)
-- [Addy Osmani: LLM Coding Workflow 2026](https://addyosmani.com/blog/ai-coding-workflow/)
+### Bolt/Open-Source
+- [stackblitz/bolt.new](https://github.com/stackblitz/bolt.new) — Open-source Bolt codebase for building AI-powered dev tools
 
 ---
 
-## GitHub repos & Notable Projects
+## Downloadable PDFs & Reports
 
-- [anthropics/claude-code](https://github.com/anthropics/claude-code)
-- [github/copilot-cli-for-beginners](https://github.com/github/copilot-cli-for-beginners)
-- [dair-ai/Prompt-Engineering-Guide](https://github.com/dair-ai/Prompt-Engineering-Guide)
-- [Piebard-AI/claude-code-system-prompts](https://github.com/Piebald-AI/claude-code-system-prompts)
-- [decolua/9router](https://github.com/decolua/9router) — Connect Claude Code, Cursor, Copilot to free providers
+- [Anthropic 2026 Agentic Coding Trends Report](./references/anthropic-2026-agentic-coding-trends-report.pdf) — Comprehensive report on how agentic coding is reshaping software development, with productivity data, benchmark insights, and strategic guidance
+- [Anthropic Agentic Coding Trends Report (direct link)](https://resources.anthropic.com/hubfs/2026%20Agentic%20Coding%20Trends%20Report.pdf)
+
+---
+
+## Quick Reference — AI Coding Assistant Decision Matrix
+
+| Tool | Type | Best For | Pricing |
+|------|------|----------|---------|
+| **Claude Code** | CLI agent | Terminal-first, complex multi-file tasks, large codebase understanding | Via Anthropic subscription |
+| **Cursor** | IDE (VS Code fork) | Daily IDE work, visual editing, developer experience | Free / $20/mo Pro |
+| **GitHub Copilot** | IDE extension | Broad IDE support, budget-friendly, pair programming | $10/mo |
+| **Vercel v0** | Web UI generator | React component generation, UI prototyping | Free / $25/mo Pro |
+| **Bolt.new** | Full-stack web app builder | Full-stack app scaffolding from natural language | Free / paid tiers |
+| **Copilot for PR Review** | GitHub integration | Automated pull request reviews | Included with Copilot |
+
+---
+
+*Last updated: May 2026*

@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>CDC Implementation Patterns - Confluent</title>
+<meta charset="UTF-8">
+</head>
+<body>
+<h1>How Change Data Capture (CDC) Works - Implementation Patterns</h1>
+<p>Source: <a href="https://www.confluent.io/blog/how-change-data-capture-works-patterns-solutions-implementation/">https://www.confluent.io/blog/how-change-data-capture-works-patterns-solutions-implementation/</a></p>
+
+<h2>What is CDC?</h2>
+<p>CDC converts all changes that occur inside a database into events and publishes them to an event stream. It turns a database from a static repository into something dynamic and reactive.</p>
+
+<h2>CDC Implementation Methods</h2>
+
+<h3>1. Polling-Based CDC</h3>
+<ul>
+<li>Periodically queries source tables for changes</li>
+<li>Misses updates between polling intervals</li>
+<li>Simplest to implement but highest latency, lowest accuracy</li>
+<li>Works with immutable tables or trigger-based audit tables</li>
+</ul>
+
+<h3>2. Trigger-Based CDC</h3>
+<ul>
+<li>Adds triggers to primary tables to capture changes</li>
+<li>Creates entries in immutable audit table</li>
+<li>Number of triggers scales linearly with tables</li>
+<li>May impact database performance at scale</li>
+</ul>
+
+<h3>3. Log-Based CDC (Recommended)</h3>
+<ul>
+<li>Reads database transaction log for changes</li>
+<li>No impact on source database performance</li>
+<li>Best accuracy, performance, and low latency</li>
+<li>Debezium is a popular open-source framework</li>
+</ul>
+
+<h2>Denormalization Patterns</h2>
+
+<h3>1. CDC without Denormalization</h3>
+<ul>
+<li>All changes captured as events independently</li>
+<li>Piped directly into data warehouse tables</li>
+<li>Simplest pattern - no transformation during CDC</li>
+<li>End users must resolve joins</li>
+</ul>
+
+<h3>2. Materialized View (Preferred for relational sources)</h3>
+<ul>
+<li>Pre-join tables in database</li>
+<li>Contains all attributes event consumers need</li>
+<li>Decouples events from internal data model</li>
+<li>Recommended when feasible</li>
+</ul>
+
+<h3>3. Outbox Pattern</h3>
+<ul>
+<li>Separate table for events when source tables updated</li>
+<li>Can be done immutably - non-CDC connector can be used</li>
+<li>Good when materialized views not supported</li>
+<li>Requires developers to add outbox inserts atomically</li>
+</ul>
+
+<h3>4. Stream Application Denormalization</h3>
+<ul>
+<li>Independent stream processor enriches events</li>
+<li>ksqlDB, Kafka Streams provide tooling</li>
+<li>Consumes multiple topics, denormalizes, emits to new topic</li>
+<li>Isolates source internal data model</li>
+</ul>
+
+<h3>5. Denormalize at Destination</h3>
+<ul>
+<li>ELT tools like dbt create final denormalized datasets</li>
+<li>Reasonable for single consumer or different views</li>
+<li>May cause redundant work with multiple consumers</li>
+</ul>
+
+<h2>When to Use Each Pattern</h2>
+<table>
+<tr><th>Pattern</th><th>Best For</th></tr>
+<tr><td>No denormalization</td><td>Simple CDC replication, FK violations handled at destination</td></tr>
+<tr><td>Materialized view</td><td>Relational sources, processing cost affordable</td></tr>
+<tr><td>Outbox</td><td>Mutable tables, no transaction-based CDC connectors</td></tr>
+<tr><td>Stream application</td><td>Fact-to-dimension denormalization</td></tr>
+<tr><td>At destination</td><td>When other options aren't practical</td></tr>
+</table>
+
+<h2>Supported Databases with Debezium</h2>
+<ul>
+<li>PostgreSQL</li>
+<li>MySQL</li>
+<li>SQL Server</li>
+<li>Oracle</li>
+<li>MongoDB</li>
+<li>Cassandra</li>
+<li>ScyllaDB</li>
+</ul>
+
+<h2>CDC and Modern Data Flow</h2>
+<ul>
+<li>CDC enables real-time streaming ETL/ELT</li>
+<li>Transformation can happen in data warehouse (ELT) or stream application</li>
+<li>Reverse ETL: events from warehouse to operational systems</li>
+<li>Modern Data Flow considers both streams in and streams out</li>
+</ul>
+</body>
+</html>
